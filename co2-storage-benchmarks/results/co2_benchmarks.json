@@ -1,0 +1,855 @@
+{
+ "schema": "kai.co2benchmarks/1",
+ "rules": "kai-engine docs/co2/BENCHMARK_RULES.md (set before running, 28 Nov 2026)",
+ "eos": {
+  "name": "CO₂ density and viscosity vs NIST",
+  "rule": "every point within 1 %",
+  "points": [
+   {
+    "T_c": 10.0,
+    "p_mpa": 9,
+    "nist_rho": 912.18,
+    "kai_rho": 912.18,
+    "nist_mu_upa_s": 95.9374,
+    "kai_mu_upa_s": 95.939,
+    "err_rho": -3.3306690738754696e-16,
+    "err_mu": 1.6677541813336916e-05
+   },
+   {
+    "T_c": 20.0,
+    "p_mpa": 9,
+    "nist_rho": 843.174,
+    "kai_rho": 843.17,
+    "nist_mu_upa_s": 79.7478,
+    "kai_mu_upa_s": 79.749,
+    "err_rho": -4.743979297283651e-06,
+    "err_mu": 1.5047437044835021e-05
+   },
+   {
+    "T_c": 40.0,
+    "p_mpa": 9,
+    "nist_rho": 485.502,
+    "kai_rho": 485.5,
+    "nist_mu_upa_s": 34.1775,
+    "kai_mu_upa_s": 34.178,
+    "err_rho": -4.119447499451034e-06,
+    "err_mu": 1.462950771768945e-05
+   },
+   {
+    "T_c": 60.0,
+    "p_mpa": 9,
+    "nist_rho": 235.392,
+    "kai_rho": 235.39,
+    "nist_mu_upa_s": 21.3764,
+    "kai_mu_upa_s": 21.376,
+    "err_rho": -8.496465470630987e-06,
+    "err_mu": -1.87122246957383e-05
+   },
+   {
+    "T_c": 80.0,
+    "p_mpa": 9,
+    "nist_rho": 189.378,
+    "kai_rho": 189.38,
+    "nist_mu_upa_s": 20.9379,
+    "kai_mu_upa_s": 20.938,
+    "err_rho": 1.0560888804356239e-05,
+    "err_mu": 4.77602816051359e-06
+   },
+   {
+    "T_c": 100.0,
+    "p_mpa": 9,
+    "nist_rho": 164.164,
+    "kai_rho": 164.16,
+    "nist_mu_upa_s": 21.2447,
+    "kai_mu_upa_s": 21.245,
+    "err_rho": -2.4365878024568133e-05,
+    "err_mu": 1.412116904364602e-05
+   },
+   {
+    "T_c": 120.0,
+    "p_mpa": 9,
+    "nist_rho": 147.094,
+    "kai_rho": 147.09,
+    "nist_mu_upa_s": 21.7845,
+    "kai_mu_upa_s": 21.785,
+    "err_rho": -2.7193495315436245e-05,
+    "err_mu": 2.2952098968964663e-05
+   },
+   {
+    "T_c": 150.0,
+    "p_mpa": 9,
+    "nist_rho": 129.049,
+    "kai_rho": 129.05,
+    "nist_mu_upa_s": 22.7644,
+    "kai_mu_upa_s": 22.764,
+    "err_rho": 7.748994568013146e-06,
+    "err_mu": -1.7571295530927067e-05
+   },
+   {
+    "T_c": 10.0,
+    "p_mpa": 15,
+    "nist_rho": 954.181,
+    "kai_rho": 954.18,
+    "nist_mu_upa_s": 107.979,
+    "kai_mu_upa_s": 107.981,
+    "err_rho": -1.0480191915407389e-06,
+    "err_mu": 1.8522120042163692e-05
+   },
+   {
+    "T_c": 20.0,
+    "p_mpa": 15,
+    "nist_rho": 903.956,
+    "kai_rho": 903.96,
+    "nist_mu_upa_s": 93.6748,
+    "kai_mu_upa_s": 93.676,
+    "err_rho": 4.424994136886795e-06,
+    "err_mu": 1.2810275548780226e-05
+   },
+   {
+    "T_c": 40.0,
+    "p_mpa": 15,
+    "nist_rho": 780.233,
+    "kai_rho": 780.23,
+    "nist_mu_upa_s": 68.4608,
+    "kai_mu_upa_s": 68.462,
+    "err_rho": -3.8450052738392415e-06,
+    "err_mu": 1.752827895740161e-05
+   },
+   {
+    "T_c": 60.0,
+    "p_mpa": 15,
+    "nist_rho": 604.092,
+    "kai_rho": 604.09,
+    "nist_mu_upa_s": 45.8812,
+    "kai_mu_upa_s": 45.882,
+    "err_rho": -3.3107539908483474e-06,
+    "err_mu": 1.743633558026758e-05
+   },
+   {
+    "T_c": 80.0,
+    "p_mpa": 15,
+    "nist_rho": 427.154,
+    "kai_rho": 427.15,
+    "nist_mu_upa_s": 31.9765,
+    "kai_mu_upa_s": 31.977,
+    "err_rho": -9.364304208725471e-06,
+    "err_mu": 1.5636483042591465e-05
+   },
+   {
+    "T_c": 100.0,
+    "p_mpa": 15,
+    "nist_rho": 332.349,
+    "kai_rho": 332.35,
+    "nist_mu_upa_s": 27.516,
+    "kai_mu_upa_s": 27.516,
+    "err_rho": 3.0088852380760756e-06,
+    "err_mu": -7.771561172376096e-16
+   },
+   {
+    "T_c": 120.0,
+    "p_mpa": 15,
+    "nist_rho": 280.359,
+    "kai_rho": 280.36,
+    "nist_mu_upa_s": 26.1239,
+    "kai_mu_upa_s": 26.124,
+    "err_rho": 3.566855353520637e-06,
+    "err_mu": 3.827912370635289e-06
+   },
+   {
+    "T_c": 150.0,
+    "p_mpa": 15,
+    "nist_rho": 233.929,
+    "kai_rho": 233.93,
+    "nist_mu_upa_s": 25.7582,
+    "kai_mu_upa_s": 25.758,
+    "err_rho": 4.274801328696398e-06,
+    "err_mu": -7.764517706676521e-06
+   },
+   {
+    "T_c": 10.0,
+    "p_mpa": 30,
+    "nist_rho": 1020.14,
+    "kai_rho": 1020.14,
+    "nist_mu_upa_s": 131.281,
+    "kai_mu_upa_s": 131.284,
+    "err_rho": -3.3306690738754696e-16,
+    "err_mu": 2.285174549343516e-05
+   },
+   {
+    "T_c": 20.0,
+    "p_mpa": 30,
+    "nist_rho": 984.717,
+    "kai_rho": 984.72,
+    "nist_mu_upa_s": 117.505,
+    "kai_mu_upa_s": 117.508,
+    "err_rho": 3.046560585140412e-06,
+    "err_mu": 2.5530828475783807e-05
+   },
+   {
+    "T_c": 40.0,
+    "p_mpa": 30,
+    "nist_rho": 909.888,
+    "kai_rho": 909.89,
+    "nist_mu_upa_s": 95.1476,
+    "kai_mu_upa_s": 95.149,
+    "err_rho": 2.1980727293868796e-06,
+    "err_mu": 1.471398122543377e-05
+   },
+   {
+    "T_c": 60.0,
+    "p_mpa": 30,
+    "nist_rho": 829.714,
+    "kai_rho": 829.71,
+    "nist_mu_upa_s": 77.9055,
+    "kai_mu_upa_s": 77.907,
+    "err_rho": -4.820938299343602e-06,
+    "err_mu": 1.9254096308651825e-05
+   },
+   {
+    "T_c": 80.0,
+    "p_mpa": 30,
+    "nist_rho": 745.605,
+    "kai_rho": 745.6,
+    "nist_mu_upa_s": 64.4312,
+    "kai_mu_upa_s": 64.432,
+    "err_rho": -6.7059636136290734e-06,
+    "err_mu": 1.2416344876031715e-05
+   },
+   {
+    "T_c": 100.0,
+    "p_mpa": 30,
+    "nist_rho": 661.867,
+    "kai_rho": 661.87,
+    "nist_mu_upa_s": 54.1205,
+    "kai_mu_upa_s": 54.121,
+    "err_rho": 4.532632688736271e-06,
+    "err_mu": 9.238643398301605e-06
+   },
+   {
+    "T_c": 120.0,
+    "p_mpa": 30,
+    "nist_rho": 585.217,
+    "kai_rho": 585.22,
+    "nist_mu_upa_s": 46.7074,
+    "kai_mu_upa_s": 46.708,
+    "err_rho": 5.126303576075131e-06,
+    "err_mu": 1.2845930195126698e-05
+   },
+   {
+    "T_c": 150.0,
+    "p_mpa": 30,
+    "nist_rho": 491.993,
+    "kai_rho": 491.99,
+    "nist_mu_upa_s": 39.8942,
+    "kai_mu_upa_s": 39.894,
+    "err_rho": -6.097647730518574e-06,
+    "err_mu": -5.013260073627457e-06
+   }
+  ],
+  "max_abs_error": 2.7193495315436245e-05,
+  "pass": true,
+  "source": "NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems (Lemmon, McLinden and Friend), carbon dioxide, isobars at 9, 15 and 30 MPa; density from Span and Wagner (1996)",
+  "url": "https://webbook.nist.gov/chemistry/fluid/",
+  "fetched": "2026-11-28"
+ },
+ "capacity": {
+  "name": "Utsira and Skade, CO₂ Storage Atlas Norwegian North Sea (NPD 2011), p. 62",
+  "rule": "within 0.5 % of 15.77 Gt with the atlas's own inputs",
+  "published_gt": 15.77,
+  "kai_gt": 15.78,
+  "error": 0.0006341154090043766,
+  "pass": true,
+  "inputs": {
+   "pore_volume_rm3": 526000000000.0,
+   "storage_efficiency": 0.04,
+   "density_t_rm3": 0.75
+  },
+  "licence": "Norwegian Offshore Directorate content: free use with date, reference and link to the source (NLOD), https://sodir.no/en/about-us/use-of-content/"
+ },
+ "spe11b": {
+  "name": "SPE11B, 11th SPE Comparative Solution Project, case B (2D, reservoir conditions, 1000 years)",
+  "citation": "Nordbotten, J.M. et al. (2024). The 11th Society of Petroleum Engineers Comparative Solution Project: Problem Definition. SPE Journal 29(05). doi:10.2118/218015-PA",
+  "participants": {
+   "source": "DaRUS doi:10.18419/DARUS-4750",
+   "licence": "CC BY 4.0",
+   "files": [
+    {
+     "id": 375695,
+     "group": "calgary1",
+     "zip_md5": "69ad5c0d235319e3a0ade114169404af",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "f4af3eeaeb33a085cb5d07e06fd081ea15da1db4353e869b0f62004e5a651a86"
+    },
+    {
+     "id": 375747,
+     "group": "cau-kiel1",
+     "zip_md5": "81d6d626c393ee2700e11a2cdac13b6c",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "aedec34db191e4ae9556bbbedc911ebcff78454d05ac84970e82905893c61e14"
+    },
+    {
+     "id": 375749,
+     "group": "csiro1",
+     "zip_md5": "849a07a29c0345dfcc2adf5b9825fd0b",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "000fb38d03e379d4ded0125f8caa7b3fb1c4aeff3c009ca521dc47db2e26796d"
+    },
+    {
+     "id": 375697,
+     "group": "ctc-cne1",
+     "zip_md5": "9840d6a96d943b934a19b4e487ad1fd6",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "83ef2409ab7fa585f44250f22237a41cda2b2b6c771e701141a79a163fb97310"
+    },
+    {
+     "id": 375737,
+     "group": "darts1",
+     "zip_md5": "324e6ac3c0149e4ff449dc6a16f65250",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "8e63b317de8d101d0c7f737bee05ae0999f2c12fd7c5be8d28035017e9e43da8"
+    },
+    {
+     "id": 375744,
+     "group": "geos1",
+     "zip_md5": "b2328f097cb56a84aeb761112e7adb4f",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "a8d6da4e9368436d9916db719659b36b46c169af0dc3dcfa34ab4662c2cbecc9"
+    },
+    {
+     "id": 375727,
+     "group": "geos2",
+     "zip_md5": "2172c9d91c81be632290fecd99d768d6",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "6918580592989eb262c6d1c579ba8513403206f6bd66a6a5bcecc645872782b1"
+    },
+    {
+     "id": 375736,
+     "group": "ifpen1",
+     "zip_md5": "e32003201f52228330cb8fa002d0b933",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "0fe79b86148f40e20893a0530930b76171bce1d48a09fa2cc53e53e9284d899e"
+    },
+    {
+     "id": 375734,
+     "group": "ifpen2",
+     "zip_md5": "ae633477df9b27b0c4b90a7ec645226d",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "bd4ad01d8b1b992816f919ecdd25170eda7297ac0a0a8615e4e05c71d78f46e0"
+    },
+    {
+     "id": 375753,
+     "group": "kfupm1",
+     "zip_md5": "ff4cf5bfb52fb3e7c278c085d1e7131f",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "4d975a1fa2d56b9ffa32f72ba5148637903d083bc51d61d310cb6b275b531b36"
+    },
+    {
+     "id": 375739,
+     "group": "opengosim1",
+     "zip_md5": "e41ed5f27ae128f4528434532024146b",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "97db195286181f6cab347b24dbb514adead9b7d3d7e8a71ea571579daddc8eff"
+    },
+    {
+     "id": 375733,
+     "group": "opengosim2",
+     "zip_md5": "9056c8176922ccc15713525f32516685",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "6205981bbcdbb20dabf42deb8fc269e90fa1bbb0334f995e7892c5de9ee8d054"
+    },
+    {
+     "id": 375743,
+     "group": "opengosim3",
+     "zip_md5": "917b712387255ea53b54ea2e3344d021",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "4896390642f296a897977ce19d9ddef76436ec9a5f68d27b9c66d46636f4d030"
+    },
+    {
+     "id": 375740,
+     "group": "opm1",
+     "zip_md5": "f335fae1a9c60d8dc07226dddd1c5061",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "915df707b0f2d4eca458599df95d45198c05594f769ff1eaa72d06be1972dc78"
+    },
+    {
+     "id": 375725,
+     "group": "opm2",
+     "zip_md5": "e727ed8a615e0e56f0b3cfce244557af",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "6737359fd6421cb67966990fe2f7890dbd90b23a78f2afc37f5b2769d19c9662"
+    },
+    {
+     "id": 375754,
+     "group": "opm3",
+     "zip_md5": "03e0f089ef497a76be50183d6743b2c1",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "9acc598dec798a0eb6de479be2860526cffbeea26fd449f248b8dde6104d8da0"
+    },
+    {
+     "id": 375726,
+     "group": "opm4",
+     "zip_md5": "af081df5aefa5620f9a4b4de85c8c9fe",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "ff973b8da09b54f40cf789e9e5b9d79055be32a71ad5e6d7946433a331b8230b"
+    },
+    {
+     "id": 375745,
+     "group": "pau-inria1",
+     "zip_md5": "d561ed12f645bae2e9f1183e3869ce34",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "3ad8e8c55d2a32df8d2ba9d22ff5cbe58a4fa6964b8cdce288b5c329e9a58f62"
+    },
+    {
+     "id": 375738,
+     "group": "pflotran1",
+     "zip_md5": "0c721e25c035911065329cde93610b50",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "beb8b6b4a0c7d9a76cb3a40432d7ad0aa29660a45ec6594b24b38c9faa24e18d"
+    },
+    {
+     "id": 375721,
+     "group": "rice1",
+     "zip_md5": "49db2b6a83fe20e1a1c1ee09830b7e16",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "16b2d2b22a4ce1555fd57802c1c1c78463b42744dc1b232eb557ddc2f1e846dc"
+    },
+    {
+     "id": 375741,
+     "group": "rice2",
+     "zip_md5": "8a0036cc4de3151043fc14508d7f86ae",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "a9b5ad6ce6006ca7b67a419fe53bbe3195008db585c144f66af9af842f25a308"
+    },
+    {
+     "id": 375751,
+     "group": "sintef1",
+     "zip_md5": "9d46c5a70bf5b7b1b074b8450383a997",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "04dc5f6a9d104d9f85a97fd65e3288cad227dcb9c43d8b48dd0d7436ecddc6ea"
+    },
+    {
+     "id": 375748,
+     "group": "sintef2",
+     "zip_md5": "cc991ca24c650de1d5e90a4c9f55aac5",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "80f8481447041e9d06f75954a9c205ccda394a7cc61c448a29d2c194024a45be"
+    },
+    {
+     "id": 375723,
+     "group": "sintef3",
+     "zip_md5": "78025c878f2275f6f827c4efc398a460",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "72b69531944cf10d4214a965e8df4f63439fc7f67928de6dda57801c918396e7"
+    },
+    {
+     "id": 375750,
+     "group": "sintef4",
+     "zip_md5": "c28ae045a285b8e066a6ba0235633f9b",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "d863ee4ae93917de3a5bc53a62a771522326e0933bbcea3cd3681cd44d76fc06"
+    },
+    {
+     "id": 375722,
+     "group": "slb1",
+     "zip_md5": "fcb455d8d43c6dd476e4cc26b4f4b018",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "a59e19bb876f33c161647e0ebabaf43f3592e81364a7d712e78d2097771c6f97"
+    },
+    {
+     "id": 375746,
+     "group": "stuttgart1",
+     "zip_md5": "42d447b75e81bf93f029823bb020a633",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "eb01d55bf7487c5bb8f8e34e065a62c0bc86f5bed4800356eaf1a966cacec079"
+    },
+    {
+     "id": 375732,
+     "group": "stuttgart2",
+     "zip_md5": "d2d6c46bbdf26cdfc2fc2ac16e016e75",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "9903e54e97d20daffdb97d43e3240ba4fb6753d7382493fada242062b57540b4"
+    },
+    {
+     "id": 375752,
+     "group": "stuttgart3",
+     "zip_md5": "10a1b8b7b2e318477b28354e13c7935c",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "a016db46f421353781282d0852f7d741c52c0761f65b4230a39314c94adb0c55"
+    },
+    {
+     "id": 375742,
+     "group": "stuttgart4",
+     "zip_md5": "f9fb67768e79292c5f491f9073bd730e",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "ca0abc8193d6deb43bcb4c7df48bb705bd05b867395742ae458e1996d5495323"
+    },
+    {
+     "id": 375735,
+     "group": "tetratech1",
+     "zip_md5": "84f7309c1be0b4bbc437a577a47884b9",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "5d99e5d409e52e6a0c195d19cfa8b84e6f0b8dd3671fe8eb883b9a61bf958391"
+    },
+    {
+     "id": 375694,
+     "group": "tetratech2",
+     "zip_md5": "e668df02222adfe660cdacb9fbb58b85",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "c27d9025b61d7cfc96eb8d45e7211f513120d591fc66ccd6efb3d81dc66319fe"
+    },
+    {
+     "id": 375724,
+     "group": "ut-csee1",
+     "zip_md5": "23fa8702af336df4eefafe3cfa7104d2",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "33f106002745d5354cdf563c4a471fea22ee8cbd42892507397360bfd5b7fca9"
+    },
+    {
+     "id": 375698,
+     "group": "ut-csee2",
+     "zip_md5": "4ccf581a3e247c799d760f151077e92b",
+     "licence": "CC BY 4.0",
+     "csv_sha256": "df4920b1a1c19793cea34299c733f49178ef6f5fd8736aab164029d34fdd4071"
+    }
+   ],
+   "excluded": {
+    "pau-inria1": "left out by KAI's ground rule against anything labelled PAU (it is the Université de Pau)"
+   }
+  },
+  "kai_run": {
+   "h5": "reservoir_solution.h5",
+   "seconds": 887.0,
+   "cells": 4032,
+   "simulator": "open-DARTS 2.1.0 (GPL-3.0, separate process)",
+   "model": "open-DARTS models/SPE11b at a4689b725d1f (Apache-2.0), CSP boundary volumes",
+   "nx": 168,
+   "nz": 24
+  },
+  "score": {
+   "rows": [
+    {
+     "key": "p1_50",
+     "label": "Pressure at POP1, 50 years",
+     "unit": "Pa",
+     "t_years": 50,
+     "kai": 38921838.19429134,
+     "n": 33,
+     "p10": 29544000.0,
+     "p50": 38850000.0,
+     "p90": 39808000.0,
+     "min": 29430000.0,
+     "max": 45730000.0,
+     "in_p10_p90": true,
+     "in_min_max": true
+    },
+    {
+     "key": "p2_50",
+     "label": "Pressure at POP2, 50 years",
+     "unit": "Pa",
+     "t_years": 50,
+     "kai": 33122412.688635215,
+     "n": 33,
+     "p10": 23540000.0,
+     "p50": 33220000.0,
+     "p90": 34284000.0,
+     "min": 23350000.0,
+     "max": 38620000.0,
+     "in_p10_p90": true,
+     "in_min_max": true
+    },
+    {
+     "key": "mobA_50",
+     "label": "Mobile free-phase CO₂ in Box A, 50 years",
+     "unit": "kg",
+     "t_years": 50,
+     "kai": 14169606.064727385,
+     "n": 33,
+     "p10": 19022000.0,
+     "p50": 21850000.0,
+     "p90": 24576000.0,
+     "min": 12420000.0,
+     "max": 26320000.0,
+     "in_p10_p90": false,
+     "in_min_max": true
+    },
+    {
+     "key": "dissA_50",
+     "label": "Dissolved CO₂ in Box A, 50 years",
+     "unit": "kg",
+     "t_years": 50,
+     "kai": 1257839.606395764,
+     "n": 33,
+     "p10": 626100.0,
+     "p50": 986100.0,
+     "p90": 1193800.0,
+     "min": 0.0,
+     "max": 1483000.0,
+     "in_p10_p90": false,
+     "in_min_max": true
+    },
+    {
+     "key": "mobA_1000",
+     "label": "Mobile free-phase CO₂ in Box A, 1000 years",
+     "unit": "kg",
+     "t_years": 1000,
+     "kai": 31614669.27084118,
+     "n": 33,
+     "p10": 26862000.0,
+     "p50": 34720000.0,
+     "p90": 36708000.0,
+     "min": 5116000.0,
+     "max": 39920000.0,
+     "in_p10_p90": true,
+     "in_min_max": true
+    },
+    {
+     "key": "immA_1000",
+     "label": "Immobile free-phase CO₂ in Box A, 1000 years",
+     "unit": "kg",
+     "t_years": 1000,
+     "kai": 9202.134336797773,
+     "n": 33,
+     "p10": 9543.6,
+     "p50": 40050.0,
+     "p90": 4359000.0,
+     "min": 2975.0,
+     "max": 4575000.0,
+     "in_p10_p90": false,
+     "in_min_max": true
+    },
+    {
+     "key": "dissA_1000",
+     "label": "Dissolved CO₂ in Box A, 1000 years",
+     "unit": "kg",
+     "t_years": 1000,
+     "kai": 6287539.076069313,
+     "n": 33,
+     "p10": 4613000.0,
+     "p50": 5349000.0,
+     "p90": 12746000.0,
+     "min": 0.0,
+     "max": 16820000.0,
+     "in_p10_p90": true,
+     "in_min_max": true
+    },
+    {
+     "key": "sealTot_1000",
+     "label": "CO₂ in the seal facies, 1000 years",
+     "unit": "kg",
+     "t_years": 1000,
+     "kai": 3506953.5240081307,
+     "n": 33,
+     "p10": 140940.0,
+     "p50": 404300.0,
+     "p90": 11200000.0,
+     "min": 102100.0,
+     "max": 21900000.0,
+     "in_p10_p90": true,
+     "in_min_max": true
+    }
+   ],
+   "in_p10_p90": 5,
+   "in_min_max": 8,
+   "n": 8,
+   "verdict": "fail"
+  },
+  "curves": {
+   "t_years": [
+    0.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0,
+    200.0,
+    300.0,
+    500.0,
+    700.0,
+    1000.0
+   ],
+   "p1": {
+    "p10": [
+     27992000.0,
+     28330000.0,
+     28482000.0,
+     28776000.0,
+     29544000.0,
+     29414000.0,
+     29404000.0,
+     29368000.0,
+     29334000.0,
+     29260000.0,
+     29200000.0,
+     29108000.0
+    ],
+    "p50": [
+     28080000.0,
+     29080000.0,
+     29860000.0,
+     32030000.0,
+     38850000.0,
+     38810000.0,
+     38760000.0,
+     38600000.0,
+     38510000.0,
+     38420000.0,
+     38340000.0,
+     38250000.0
+    ],
+    "p90": [
+     28146000.0,
+     29269371.42857143,
+     30092000.0,
+     32361428.57142857,
+     39808000.0,
+     39812000.0,
+     39752000.0,
+     39604000.0,
+     39496000.0,
+     39326000.0,
+     39238000.0,
+     39142000.0
+    ],
+    "kai": [
+     0.0,
+     29519035.36969448,
+     30275490.413235143,
+     32419735.50421702,
+     38921838.19429134,
+     38831578.973323576,
+     38798060.80231138,
+     38639842.28061262,
+     38561422.216760404,
+     38472338.149080634,
+     38398175.256389275,
+     38310223.09238234
+    ]
+   },
+   "mobA": {
+    "p10": [
+     0.0,
+     0.0,
+     568220.0,
+     6695600.0,
+     19022000.0,
+     24680000.0,
+     27828000.0,
+     32006000.0,
+     31850000.0,
+     30764000.0,
+     28659866.666666668,
+     26862000.0
+    ],
+    "p50": [
+     0.0,
+     0.0,
+     1308000.0,
+     8370000.0,
+     21850000.0,
+     27940000.0,
+     31370000.0,
+     36040000.0,
+     36320000.0,
+     35970000.0,
+     35540000.0,
+     34720000.0
+    ],
+    "p90": [
+     0.0,
+     1585.000000000101,
+     1801800.0000000002,
+     9676600.0,
+     24576000.0,
+     31260000.0,
+     34398000.0,
+     37694000.0,
+     38056000.0,
+     37610000.0,
+     37150000.0,
+     36708000.0
+    ],
+    "kai": [
+     0.0,
+     0.0,
+     0.0,
+     4841498.134463864,
+     14169606.064727385,
+     18057767.59786686,
+     21036577.256752297,
+     28321042.106935997,
+     31320153.122974843,
+     32317388.19573666,
+     32068920.961715452,
+     31614669.27084118
+    ]
+   },
+   "dissA": {
+    "p10": [
+     0.0,
+     0.0,
+     8854.960000000008,
+     272020.0,
+     626100.0,
+     809640.0,
+     962900.0,
+     1532000.0,
+     2167400.0,
+     3101800.0,
+     3779653.3333333335,
+     4613000.0
+    ],
+    "p50": [
+     0.0,
+     0.0003108,
+     89270.0,
+     460100.0,
+     986100.0,
+     1186000.0,
+     1318000.0,
+     1800000.0,
+     2453000.0,
+     3611000.0,
+     4267000.0,
+     5349000.0
+    ],
+    "p90": [
+     0.27496,
+     1611.8540000000014,
+     120860.0,
+     559000.0,
+     1193800.0,
+     1722600.0,
+     1940800.0,
+     2414200.0,
+     4151400.0,
+     6956200.000000001,
+     9710613.333333334,
+     12746000.0
+    ],
+    "kai": [
+     0.0,
+     0.6829900163823591,
+     51481.76330716669,
+     516165.695897163,
+     1257839.606395764,
+     1620858.015064252,
+     1995659.8214069207,
+     3006971.8054785244,
+     3484216.974157736,
+     4339153.934396744,
+     5186650.628790384,
+     6287539.076069313
+    ]
+   }
+  },
+  "not_computed": [
+   "M(t), the convection measure of Box C"
+  ]
+ },
+ "class2009": {
+  "name": "Class et al. (2009) Problem 1.1, leakage through an abandoned well",
+  "status": "not scored",
+  "reason": "the published table could not be read this session; no KAI number is scored against values a person has not copied from the paper"
+ }
+}
