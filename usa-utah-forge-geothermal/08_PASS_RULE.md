@@ -20,7 +20,7 @@ circulation test, so a measured 5 % recovery time cannot be computed; the target
 ## What is changed in the model
 
 Per member of the published phase 6 ensemble (20 members, same parameters, same temperature-correction draw,
-GDR 1222 recommended Shmin, Barton–Bandis apertures, 35 m cells, reinjection 50 °C):
+GDR 1222 recommended Shmin, Barton–Bandis apertures, 35 m cells, reinjection 60 °C):
 
 * **Hydraulic aperture b_h** stays the one that matches the August 2024 pressure difference (cubic law: permeability
   from b_h). It is refitted in each new model exactly as in phase 5/6 (`calibrate4`), so the pressure match holds.
@@ -39,7 +39,7 @@ t5 = 10.5 h, f_mid = √(f_lo · f_hi). The heat runs use f_lo, f_mid and f_hi o
 
 Reference: the published case, phase 6 (run `forge-phase6-2026-10-30-30a594b585`), GDR 1222, 20 members, P50:
 
-| Rate | 30-year produced temperature P50 | Breakthrough P50 (5 % of the way to 50 °C) |
+| Rate | 30-year produced temperature P50 | Breakthrough P50 (5 % drop of initial − reinjection temperature) |
 |---|---|---|
 | 5 kg/s | 149.81 °C | 3.635 years |
 | 10 kg/s | 126.52 °C | 1.774 years |
@@ -60,3 +60,7 @@ model's first arrival (5 % of peak concentration) reaches 10.5 h.
 
 Members that fail to run are reported as failed and left out of the percentiles; if fewer than 15 of 20 run, the
 verdict is "not determined".
+
+**Correction, 28 Nov 2026, before any run:** the first version said reinjection 50 °C; the published case
+reinjects at 60 °C and defines breakthrough as a 5 % drop of (initial − reinjection) temperature. The wording is
+fixed; the thresholds and reference numbers are unchanged.
