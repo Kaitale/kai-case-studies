@@ -1,0 +1,774 @@
+{
+ "_units": {
+  "psi_to_MPa": 0.00689475729,
+  "bbl_to_m3": 0.158987294928,
+  "cc_to_m3": 1e-06,
+  "time_s": "seconds from the start of the first injection of the test (negative = before)",
+  "rate_m3_min": "injection into the well/interval positive, withdrawal negative",
+  "pressure_MPa": "as recorded (surface or downhole, see each file); no corrections"
+ },
+ "16A_stage1_surface.csv": {
+  "well": "16A(78)-32",
+  "test": "Stage 1 hydraulic stimulation, 16-17 April 2022 (slickwater, step-up to 50 bpm, step-down, 4-hour shut-in, then flowback)",
+  "source": "GDR 1379: Liberty FPA record (Stage 1.zip) + Pason EDR 1-s CSV",
+  "pressure": "SURFACE pressure (psi gauge as recorded) converted to MPa; Liberty 'A1: Treating Pressure' to 173.10 min after t0, then Pason 'WELLHEAD PSI (PSI (G))'. Not corrected to bottom hole (no hydrostatic or friction correction).",
+  "interval": "open hole below the 7-in casing shoe at 10,787 ft MD (EOJ report); the check-shot perforation at 10,826-10,828 ft MD; CSM (GDR 1408) gives ~8512 ft TVD, 68 deg from vertical",
+  "rate": "Liberty 'Slurry Rate' (bpm) x 0.158987294928 = m3/min; set to 0 in the Pason part (well shut in; the EOJ report says the well was shut in for four hours before flowback)",
+  "t0": "Liberty record minute 21.1667 (first sample after the well was opened where treating pressure exceeds the static 2359.4 psi by 20 psi); Pason clock 2022-04-16 20:59:21.000200",
+  "liberty_record_start_header": "2022-04-16 21:35:57",
+  "clock_offset_s_liberty_to_pason": -3466,
+  "clock_alignment": {
+   "rms_psi": 4.87,
+   "overlap_samples": 548,
+   "mean_pason_minus_liberty_psi": 0.5,
+   "searched_s": [
+    -4200,
+    -2400
+   ]
+  },
+  "shut_in_time_s": 8371.001799999998,
+  "flowback_start_pason_clock": "2022-04-17 03:35:58",
+  "record_cut_pason_clock": "2022-04-17 03:32:19",
+  "rows_dropped": "Liberty record before minute 20.5 (line bleed-down and pressure test, line not open to well)",
+  "sampling_s": 1,
+  "duration_s": 23571.9998,
+  "injected_slurry_m3": 686.3764029215906,
+  "injected_slurry_bbl": 4317.177691666667
+ },
+ "16B_MF1_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF1 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-1 (5658)/MF_station1_5657ftMD_FINAL.las",
+  "las_date": "Wed Jun 28 04:00:35 2023 Z-7",
+  "station_MD_ft": "5657.31885",
+  "station_TVD_ft": "5655.20",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 1358.625 s (record_time_s keeps the LAS time)",
+  "overrides": [],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 6593.5,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -1354.4,
+    "end_s": -573.0,
+    "volume_L": 20.36
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": -66.4,
+    "end_s": -0.1,
+    "volume_L": 0.17
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 1321.5,
+    "volume_L": 5.72
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1635.9,
+    "end_s": 1868.4,
+    "volume_L": 3.09
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 1868.5,
+    "end_s": 1901.0,
+    "volume_L": 0.17
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1901.1,
+    "end_s": 2094.5,
+    "volume_L": 1.02
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 2516.9,
+    "end_s": 2623.1,
+    "volume_L": 0.24
+   },
+   {
+    "phase": "inject",
+    "start_s": 2623.2,
+    "end_s": 3410.8,
+    "volume_L": 4.05
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 3751.8,
+    "end_s": 4267.0,
+    "volume_L": 2.88
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 4434.0,
+    "end_s": 4471.4,
+    "volume_L": 0.17
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 4471.5,
+    "end_s": 5110.0,
+    "volume_L": 16.65
+   }
+  ]
+ },
+ "16B_MF2_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF2 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-2 (5495)/MF_station2_5495ftMD_FINAL.las",
+  "las_date": "Wed Jun 28 07:03:31 2023 Z-7",
+  "station_MD_ft": "5494.27930",
+  "station_TVD_ft": "5494.00",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 1714.000 s (record_time_s keeps the LAS time)",
+  "overrides": [
+   [
+    2265.0,
+    2427.1,
+    "inject"
+   ],
+   [
+    6202.8,
+    6481.6,
+    "inject"
+   ]
+  ],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 15391.0,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -1709.8,
+    "end_s": -391.1,
+    "volume_L": 22.66
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 110.9,
+    "volume_L": 0.54
+   },
+   {
+    "phase": "inject",
+    "start_s": 400.2,
+    "end_s": 916.4,
+    "volume_L": 2.68
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 3153.1,
+    "end_s": 3401.4,
+    "volume_L": 1.21
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 3915.5,
+    "end_s": 4018.9,
+    "volume_L": 0.26
+   },
+   {
+    "phase": "inject",
+    "start_s": 4019.0,
+    "end_s": 4991.6,
+    "volume_L": 5.18
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 7732.6,
+    "end_s": 8232.0,
+    "volume_L": 2.39
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 8241.5,
+    "end_s": 8430.0,
+    "volume_L": 0.59
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 8628.6,
+    "end_s": 8655.2,
+    "volume_L": 0.14
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 8664.0,
+    "end_s": 8681.1,
+    "volume_L": 0.1
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 8957.4,
+    "end_s": 8983.0,
+    "volume_L": 0.14
+   },
+   {
+    "phase": "inject",
+    "start_s": 9675.5,
+    "end_s": 11053.6,
+    "volume_L": 7.5
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 11842.6,
+    "end_s": 12684.6,
+    "volume_L": 4.66
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 12695.5,
+    "end_s": 12920.5,
+    "volume_L": 0.78
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 12920.6,
+    "end_s": 13015.0,
+    "volume_L": 0.52
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 13017.0,
+    "end_s": 13029.6,
+    "volume_L": 0.07
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 13029.8,
+    "end_s": 13583.1,
+    "volume_L": 10.67
+   }
+  ]
+ },
+ "16B_MF3_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF3 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-3 (5201)/MF_station3_5202ftMD_FINAL.las",
+  "las_date": "Wed Jun 28 12:30:55 2023 Z-7",
+  "station_MD_ft": "5201.85889",
+  "station_TVD_ft": "5201.10",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 1439.000 s (record_time_s keeps the LAS time)",
+  "overrides": [
+   [
+    15023.0,
+    15420.5,
+    "packer_or_other"
+   ]
+  ],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 15559.0,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -1434.8,
+    "end_s": -535.1,
+    "volume_L": 21.24
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 440.1,
+    "volume_L": 2.41
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 826.6,
+    "end_s": 1306.0,
+    "volume_L": 2.47
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1334.8,
+    "end_s": 1417.2,
+    "volume_L": 0.41
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1447.6,
+    "end_s": 1482.9,
+    "volume_L": 0.18
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1521.9,
+    "end_s": 1663.5,
+    "volume_L": 0.71
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 2095.2,
+    "end_s": 2335.2,
+    "volume_L": 0.86
+   },
+   {
+    "phase": "inject",
+    "start_s": 2335.4,
+    "end_s": 2740.4,
+    "volume_L": 7.99
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 5073.2,
+    "end_s": 5568.6,
+    "volume_L": 3.79
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 5568.8,
+    "end_s": 5725.5,
+    "volume_L": 0.4
+   },
+   {
+    "phase": "inject",
+    "start_s": 5725.6,
+    "end_s": 6571.6,
+    "volume_L": 9.56
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 8881.0,
+    "end_s": 9272.4,
+    "volume_L": 1.5
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 9272.5,
+    "end_s": 9408.5,
+    "volume_L": 0.24
+   },
+   {
+    "phase": "inject",
+    "start_s": 9408.6,
+    "end_s": 10662.4,
+    "volume_L": 13.15
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 12779.2,
+    "end_s": 13238.1,
+    "volume_L": 3.17
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 13238.2,
+    "end_s": 14081.4,
+    "volume_L": 3.51
+   }
+  ]
+ },
+ "16B_MF4_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF4 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-4 (5980)/MF_station4_5980ftMD_FINAL.las",
+  "las_date": "Sat Jul 01 08:57:52 2023 Z-7",
+  "station_MD_ft": "5980.23828",
+  "station_TVD_ft": "5966.18",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 860.000 s (record_time_s keeps the LAS time)",
+  "overrides": [
+   [
+    722.8,
+    859.9,
+    "packer_or_other"
+   ],
+   [
+    1121.5,
+    1440.5,
+    "inject"
+   ]
+  ],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 8888.0,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -855.8,
+    "end_s": -0.1,
+    "volume_L": 21.45
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 580.4,
+    "volume_L": 2.74
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1061.8,
+    "end_s": 1182.8,
+    "volume_L": 0.34
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 1285.6,
+    "end_s": 1645.1,
+    "volume_L": 1.72
+   },
+   {
+    "phase": "inject",
+    "start_s": 1645.2,
+    "end_s": 2147.6,
+    "volume_L": 10.7
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 3235.5,
+    "end_s": 4179.4,
+    "volume_L": 2.62
+   },
+   {
+    "phase": "inject",
+    "start_s": 4179.5,
+    "end_s": 4615.9,
+    "volume_L": 8.89
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 6144.1,
+    "end_s": 6450.4,
+    "volume_L": 1.92
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 7651.8,
+    "end_s": 7984.6,
+    "volume_L": 13.28
+   }
+  ]
+ },
+ "16B_MF5_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF5 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-5 (5918)/MF_station5_5919ftMD_FINAL.las",
+  "las_date": "Sat Jul 01 11:47:36 2023 Z-7",
+  "station_MD_ft": "5918.86572",
+  "station_TVD_ft": "5909.23",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 1117.500 s (record_time_s keeps the LAS time)",
+  "overrides": [
+   [
+    631.1,
+    845.7,
+    "packer_or_other"
+   ],
+   [
+    1293.1,
+    1560.9,
+    "inject"
+   ],
+   [
+    8366.4,
+    8487.6,
+    "inject"
+   ]
+  ],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 11174.5,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -1113.2,
+    "end_s": -271.9,
+    "volume_L": 20.35
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 727.4,
+    "volume_L": 3.75
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1257.6,
+    "end_s": 1511.5,
+    "volume_L": 0.85
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 1564.2,
+    "end_s": 1713.0,
+    "volume_L": 2.09
+   },
+   {
+    "phase": "inject",
+    "start_s": 1713.1,
+    "end_s": 2128.9,
+    "volume_L": 8.53
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 2361.8,
+    "end_s": 3056.2,
+    "volume_L": 3.3
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 3265.2,
+    "end_s": 4284.4,
+    "volume_L": 18.54
+   },
+   {
+    "phase": "inject",
+    "start_s": 4284.5,
+    "end_s": 4582.0,
+    "volume_L": 1.83
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 4582.1,
+    "end_s": 4695.6,
+    "volume_L": 0.43
+   },
+   {
+    "phase": "inject",
+    "start_s": 4695.8,
+    "end_s": 5369.6,
+    "volume_L": 8.4
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 5597.9,
+    "end_s": 6486.6,
+    "volume_L": 2.36
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 6518.5,
+    "end_s": 6544.4,
+    "volume_L": 0.05
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 6544.5,
+    "end_s": 6837.1,
+    "volume_L": 2.3
+   },
+   {
+    "phase": "inject",
+    "start_s": 6837.2,
+    "end_s": 9124.1,
+    "volume_L": 17.22
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 9124.2,
+    "end_s": 9403.4,
+    "volume_L": 0.97
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 9403.5,
+    "end_s": 10031.6,
+    "volume_L": 5.92
+   }
+  ]
+ },
+ "16B_MF6_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF6 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-6 (5639)/MF_station6_5639ftMD_FINAL.las",
+  "las_date": "Sat Jul 01 16:50:35 2023 Z-7",
+  "station_MD_ft": "5639.20264",
+  "station_TVD_ft": "5637.64",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 971.750 s (record_time_s keeps the LAS time)",
+  "overrides": [],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 8883.75,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -966.9,
+    "end_s": -456.9,
+    "volume_L": 18.59
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 834.1,
+    "volume_L": 13.11
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 1312.4,
+    "end_s": 1698.0,
+    "volume_L": 1.09
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 1765.4,
+    "end_s": 2106.6,
+    "volume_L": 3.74
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 2106.8,
+    "end_s": 2233.0,
+    "volume_L": 0.43
+   },
+   {
+    "phase": "inject",
+    "start_s": 2233.1,
+    "end_s": 2933.6,
+    "volume_L": 12.49
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 2933.8,
+    "end_s": 2963.1,
+    "volume_L": 1.04
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 2985.1,
+    "end_s": 3525.6,
+    "volume_L": 16.84
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 3839.5,
+    "end_s": 5409.0,
+    "volume_L": 18.53
+   },
+   {
+    "phase": "inject",
+    "start_s": 5409.1,
+    "end_s": 5769.9,
+    "volume_L": 8.91
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 6289.2,
+    "end_s": 7185.1,
+    "volume_L": 2.62
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 7185.2,
+    "end_s": 7749.9,
+    "volume_L": 10.33
+   }
+  ]
+ },
+ "16B_MF7_downhole.csv": {
+  "well": "16B(78)-32",
+  "test": "minifrac MF7 (straddle packer, Baker Hughes RCX)",
+  "las_file": "MF-7 (5616)/MF_station7_5616ftMD_FINAL.las",
+  "las_date": "Sun Jul 02 06:31:49 2023 Z-7",
+  "station_MD_ft": "5616.48242",
+  "station_TVD_ft": "5614.67",
+  "pressure": "DOWNHOLE: APQJ, '1970JB Quartzdyne gauge pressure' in the straddle interval (LAS unit psi; the LAS does not say absolute or gauge) x 0.00689475729 = MPa",
+  "rate": "PTFRC, 'Rate (injection and flowback)' (cc/s, >= 0 in the file) x 6e-5 = m3/min. rate_m3_min is signed by the INFERRED 'phase' (label_16b in build_data.py): + inject, - withdraw, 0 for packer_or_other; pump_rate_m3_min keeps the unsigned recorded rate",
+  "t0": "first 'inject' sample, LAS TIME 848.000 s (record_time_s keeps the LAS time)",
+  "overrides": [
+   [
+    656.1,
+    847.9,
+    "packer_or_other"
+   ]
+  ],
+  "sampling_s": 1.0,
+  "native_sampling_s": 0.125,
+  "duration_s": 18895.0,
+  "segments_L": [
+   {
+    "phase": "packer_or_other",
+    "start_s": -847.6,
+    "end_s": -0.1,
+    "volume_L": 22.8
+   },
+   {
+    "phase": "inject",
+    "start_s": 0.0,
+    "end_s": 896.9,
+    "volume_L": 22.34
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 897.0,
+    "end_s": 4155.6,
+    "volume_L": 15.0
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 4155.8,
+    "end_s": 4257.6,
+    "volume_L": 0.54
+   },
+   {
+    "phase": "inject",
+    "start_s": 4257.8,
+    "end_s": 5458.9,
+    "volume_L": 27.51
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 6479.5,
+    "end_s": 10822.6,
+    "volume_L": 20.67
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 10822.8,
+    "end_s": 10959.4,
+    "volume_L": 1.0
+   },
+   {
+    "phase": "inject",
+    "start_s": 10959.5,
+    "end_s": 12787.1,
+    "volume_L": 29.33
+   },
+   {
+    "phase": "withdraw",
+    "start_s": 14819.8,
+    "end_s": 17581.5,
+    "volume_L": 13.32
+   },
+   {
+    "phase": "packer_or_other",
+    "start_s": 17581.6,
+    "end_s": 17997.4,
+    "volume_L": 14.59
+   }
+  ]
+ },
+ "58-32_2017_downhole.csv": {
+  "well": "58-32 (MU-ESW1)",
+  "test": "open-hole injection tests, September 2017 (micro-HF cycles, DFITs, step-rate)",
+  "source": "GDR 1109 pressure CSV (3-s, some 30-s steps) and flow CSV (1 s)",
+  "pressure": "'Pressure (psi)' x 0.00689475729 = MPa (matches the file's own MPa column to 1e-7). The GDR page does not say where the gauge was. It reads ~11.8 psi at the start and rises over ~7.5 h to a steady ~3,110 psi before the first injection, i.e. it behaves like a memory gauge run into the well (inferred, not stated); gauge depth NOT VERIFIED.",
+  "rate": "'Flow (barrel/min)' (0.1 bpm resolution) x 0.158987294928 = m3/min; NaN before 13.1525 h and after 37.6489 h, where the flow file has no record (the pressure shows the well shut in after 37.65 h)",
+  "t0": "first non-zero flow, file time 13.1525 h",
+  "cycle": "injection cycles labelled C1-C8 by matching the volumes to Xing, McLennan and Moore (2020) Table A1 (inferred, the GDR files carry no cycle labels)",
+  "cycle_volumes_m3_from_flow_file": {
+   "C1": 0.043,
+   "C2": 0.472,
+   "C3": 0.726,
+   "C4": 1.697,
+   "C5": 10.604,
+   "C6": 0.553,
+   "C7": 12.065,
+   "C8": 21.64
+  },
+  "sampling_s": "3 (some 1, 2, 5 and 30)",
+  "duration_s": 211641.00001199997
+ }
+}
