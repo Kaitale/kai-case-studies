@@ -1,0 +1,12 @@
+{
+ "members": 20,
+ "cycles": 5,
+ "recovery_first_p50_pct": 37,
+ "recovery_last_p50_pct": 74,
+ "recovery_last_p10_pct": 70,
+ "recovery_last_p90_pct": 75,
+ "purity_first_p50_pct": 84.7,
+ "purity_last_p50_pct": 97.2,
+ "working_gas_last_p50_gwh": 251,
+ "benchmark_status": "not_run"
+}
