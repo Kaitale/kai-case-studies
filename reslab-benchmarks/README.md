@@ -8,7 +8,8 @@
 The KAI engine (private) runs every benchmark with `kai-engine reference reslab-benchmarks` and writes one file,
 [`results/reslab_benchmarks.json`](results/reslab_benchmarks.json) (schema `kai.benchmarks/1`). Each benchmark carries
 its **pass rule, set before running**, its result, pass or fail, and the curves to plot. The command fails if any rule
-fails.
+fails. Since phase 8 the file also carries the **two-phase group** (high-temperature geothermal, In build), shown with
+its failures in [`../geothermal-two-phase`](../geothermal-two-phase/); the nine benchmarks below must still all pass.
 
 [`01_benchmarks.ipynb`](01_benchmarks.ipynb) does not trust the file. It recomputes each exact answer with its own short
 code ([`bench_tools.py`](bench_tools.py), NumPy and SciPy only), checks every published number against the
