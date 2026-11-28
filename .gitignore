@@ -21,3 +21,4 @@ usa-utah-forge-geothermal/gdr_cache/
 
 # Utah FORGE well tests: GDR downloads stay local (build_data.py reads them)
 usa-utah-forge-well-tests/data/raw/
+geomech-benchmarks/.cache/
