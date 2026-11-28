@@ -18,3 +18,6 @@ usa-utah-forge-geothermal/gdr_cache/
 
 # Utah FORGE case: GDR downloads stay local (rebuild_data.py)
 usa-utah-forge-geothermal/gdr_cache/
+
+# Utah FORGE well tests: GDR downloads stay local (build_data.py reads them)
+usa-utah-forge-well-tests/data/raw/
