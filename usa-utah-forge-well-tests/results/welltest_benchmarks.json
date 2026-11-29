@@ -1,17 +1,17 @@
 {
  "schema": "kai.benchmarks/1",
  "title": "Well Test Studio benchmarks",
- "generated": "2026-11-28T23:30:36.667Z",
+ "generated": "2026-11-29T00:51:02.209Z",
  "engine": {
-  "commit": "2c55a5c",
+  "commit": "3ae82e5",
   "library": "hydro-saas lib/welltest"
  },
- "label": "Pass rules written and committed before the first run (lib/welltest/rules.ts, 28 Nov 2026). Failures stay shown.",
+ "label": "Pass rules written and committed before the first run (lib/welltest/rules.ts, 28 Nov 2026). Failures stay shown. Two corrected rules were added as new benchmarks on 29 Nov 2026, committed before their own first run; the failed rules they correct are unchanged.",
  "summary": {
-  "benchmarks": 13,
-  "passed": 11,
-  "exact_answers": 9,
-  "exact_passed": 8,
+  "benchmarks": 15,
+  "passed": 13,
+  "exact_answers": 10,
+  "exact_passed": 9,
   "all_pass": false,
   "known_failures": 0
  },
@@ -1119,7 +1119,7 @@
      4.559
     ]
    },
-   "seconds": 1.4
+   "seconds": 1.5
   },
   {
    "id": "radial_composite",
@@ -1285,7 +1285,7 @@
     "worst": "homogeneous at tD 1129000"
    },
    "curves": {},
-   "seconds": 1.6
+   "seconds": 1.9
   },
   {
    "id": "vectors",
@@ -1334,7 +1334,7 @@
    "pass": true,
    "result": {},
    "curves": {},
-   "seconds": 1.5
+   "seconds": 1.7
   },
   {
    "id": "iapws",
@@ -6826,7 +6826,7 @@
      }
     }
    ],
-   "seconds": 17.4
+   "seconds": 23.5
   },
   {
    "id": "dfit_synthetic",
@@ -7702,9 +7702,197 @@
      "closure_G": 2.2
     }
    },
+   "seconds": 0.1
+  },
+  {
+   "id": "storage_skin_settled",
+   "name": "Storage and skin: the derivative plateau, checked after it has settled (corrected rule)",
+   "citation": "Agarwal, R.G., Al-Hussainy, R. and Ramey, H.J. Jr. (1970). An investigation of wellbore storage and skin effect in unsteady liquid flow: I. Analytical treatment. SPE Journal 10(3), 279–290. SPE-2466-PA (long-time approximation). Bourdet, D., Ayoub, J.A. and Pirard, Y.M. (1989). Use of pressure derivative in well-test interpretation. SPE Formation Evaluation 4(2), 293–302.",
+   "checks": "The long-time form of the storage-and-skin solution, pD ≈ P − (CD/tD)·P with P = ½(ln tD + 0.80907) + S, gives the derivative tD·dpD/dtD ≈ ½ + (CD/tD)·(P − ½): the plateau is reached later for a larger skin. The failed rule's time, 10·(60 + 3.5S)·CD, marks the start of the semi-log line (pressure), not the settled derivative. Here the plateau is checked from the time ts where that excess is 0.005, and at the failed rule's own times the derivative is checked against ½ plus the excess.",
+   "rule": "for CD = 1e3 and S = 0, 5, 10: with ts the solution of (CD/ts)·(½(ln ts + 0.80907) + S − ½) = 0.005, |tD·dpD/dtD − ½| ≤ 0.01 at tD = ts, 10·ts and 100·ts; and at tD = 10·(60 + 3.5S)·CD (the failed rule's first late time) |tD·dpD/dtD − (½ + (CD/tD)·(½(ln tD + 0.80907) + S − ½))| ≤ 2e-3",
+   "rule_values": {
+    "plateau_abs": 0.01,
+    "settle_excess": 0.005,
+    "expansion_abs": 0.002
+   },
+   "exact_answer": true,
+   "corrects": "storage_skin",
+   "rule_set": "29 Nov 2026",
+   "metrics": [
+    {
+     "label": "derivative plateau |d − ½| from ts on",
+     "value": 0.005073,
+     "limit": 0.01,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "at the failed rule's time: |d − (½ + excess)|",
+     "value": 0.0009689,
+     "limit": 0.002,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "result": {
+    "rows": [
+     {
+      "S": 0,
+      "ts_over_CD": 1396,
+      "deriv_at_ts": 0.5051,
+      "deriv_at_10ts": 0.5006,
+      "deriv_at_100ts": 0.5001,
+      "failed_rule_tD_over_CD": 600,
+      "deriv_there": 0.5113,
+      "half_plus_excess_there": 0.5109
+     },
+     {
+      "S": 5,
+      "ts_over_CD": 2452,
+      "deriv_at_ts": 0.5051,
+      "deriv_at_10ts": 0.5005,
+      "deriv_at_100ts": 0.5001,
+      "failed_rule_tD_over_CD": 775,
+      "deriv_there": 0.5158,
+      "half_plus_excess_there": 0.5151
+     },
+     {
+      "S": 10,
+      "ts_over_CD": 3487,
+      "deriv_at_ts": 0.5051,
+      "deriv_at_10ts": 0.5005,
+      "deriv_at_100ts": 0.5001,
+      "failed_rule_tD_over_CD": 950,
+      "deriv_there": 0.5186,
+      "half_plus_excess_there": 0.5177
+     }
+    ]
+   },
+   "curves": {},
+   "seconds": 0
+  },
+  {
+   "id": "cde2s_pd",
+   "name": "CD·e^2S type curves: the collapse on pD (corrected rule)",
+   "citation": "Gringarten, A.C., Bourdet, D.P., Landel, P.A. and Kniazeff, V.J. (1979). A comparison between different skin and wellbore storage type-curves for early-time transient analysis. SPE 8205. Bourdet, D., Whittle, T.M., Douglas, A.A. and Pirard, Y.M. (1983). A new set of type curves simplifies well test analysis. World Oil, May 1983, 95–106.",
+   "checks": "Two wells with the same CD·e^2S but different CD and S fall on one curve of pD against tD/CD: Gringarten's type curves plot pD itself, with the skin inside the parameter CD·e^2S. The failed rule compared pD − S, which differs between the two wells by the difference of their skins.",
+   "rule": "CD·e^2S = 1e8 with (CD, S) = (1e2, ½ln 1e6) and (1e4, ½ln 1e4): max |ΔpD| / pD ≤ 0.02 for tD/CD from 0.1 to 1e3, and the derivatives tD·dpD/dtD within 0.02 relative (the same pairs, range and tolerances as the failed rule)",
+   "rule_values": {
+    "curve_rel": 0.02,
+    "derivative_rel": 0.02
+   },
+   "exact_answer": false,
+   "corrects": "cde2s",
+   "rule_set": "29 Nov 2026",
+   "metrics": [
+    {
+     "label": "max |ΔpD| / pD",
+     "value": 0.0005024,
+     "limit": 0.02,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "max relative difference of the derivatives",
+     "value": 0.001318,
+     "limit": 0.02,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "result": {},
+   "curves": {
+    "tD_CD": [
+     0.1,
+     0.1468,
+     0.2154,
+     0.3162,
+     0.4642,
+     0.6813,
+     1,
+     1.468,
+     2.154,
+     3.162,
+     4.642,
+     6.813,
+     10,
+     14.68,
+     21.54,
+     31.62,
+     46.42,
+     68.13,
+     100,
+     146.8,
+     215.4,
+     316.2,
+     464.2,
+     681.3,
+     1000
+    ],
+    "a": [
+     0.09938,
+     0.1455,
+     0.2127,
+     0.3104,
+     0.4519,
+     0.6555,
+     0.9462,
+     1.356,
+     1.924,
+     2.691,
+     3.691,
+     4.93,
+     6.36,
+     7.858,
+     9.235,
+     10.31,
+     11.03,
+     11.47,
+     11.77,
+     12.02,
+     12.24,
+     12.45,
+     12.66,
+     12.86,
+     13.06
+    ],
+    "b": [
+     0.09936,
+     0.1454,
+     0.2126,
+     0.3103,
+     0.4517,
+     0.6553,
+     0.9458,
+     1.355,
+     1.923,
+     2.689,
+     3.689,
+     4.927,
+     6.357,
+     7.855,
+     9.232,
+     10.31,
+     11.03,
+     11.47,
+     11.77,
+     12.01,
+     12.24,
+     12.45,
+     12.66,
+     12.86,
+     13.06
+    ]
+   },
    "seconds": 0
   }
  ],
  "known_failures": [],
- "seconds": 22
+ "seconds": 29
 }
