@@ -14,7 +14,8 @@ No measured data are used: the store is synthetic. Quoted in the model and in th
 * Hogeweg, S., Strobel, G. and Hagemann, B. (2022). Benchmark study for the simulation of Underground Hydrogen Storage
   operations. *Computational Geosciences* 26, 1367–1378. https://doi.org/10.1007/s10596-022-10163-5. Open access,
   CC BY 4.0. Used for: the benchmark's targets (Table 5) and the hydrogen solubility the model's dissolution uses.
-  Its input data (GRO.data, doi:10.25625/0ICEBA) are **not** used: their licence is unresolved (see README).
+  Its input data are not used in this example; KAI's benchmark run uses them (TU Clausthal's copy, CC BY, by the owner's
+  decision of 29 Nov 2026): see [h2-storage-benchmark-hogeweg](../h2-storage-benchmark-hogeweg/).
 * Gas properties: CoolProp (MIT), implementing Leachman et al. (2009) for H₂, Span et al. (2000) for N₂, Setzmann and
   Wagner (1991) for CH₄, Span and Wagner (1996) for CO₂ and Beckmüller et al. (2021) for hydrogen mixtures.
 

@@ -40,7 +40,7 @@ def published() -> dict:
 CELLS = [
     ("md", """# Underground hydrogen storage: a worked example (synthetic store)
 
-**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is In build.**
+**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is a Preview (its published benchmark passed, 29 Nov 2026).**
 
 The question a client pays for: *how much hydrogen can we cycle through this site, how much cushion gas, what recovery
 and purity per cycle, and what are the losses, with P10–P90?*
@@ -50,7 +50,9 @@ KAI engine's screening model (a radial vertical-equilibrium gas-water model with
 and cushion gas, water coning and screening losses), stored in `results/h2_storage_case.json`. The engine is not open
 source; this notebook reads its output, checks it and asserts every number the README and the website quote.
 
-The published benchmark (Hogeweg, Strobel and Hagemann 2022) **has not been run yet**: see the last section."""),
+The published benchmark (Hogeweg, Strobel and Hagemann 2022) **passed** on 29 Nov 2026 with KAI's open-DARTS runner on
+the benchmark's own decks (see the last section and [h2-storage-benchmark-hogeweg](../h2-storage-benchmark-hogeweg/)).
+That run proves the engine's compositional runner; the screening model used here is simpler."""),
     ("code", """import json
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -97,19 +99,24 @@ fig.savefig("figures/h2_recovery_purity.png", dpi=150)"""),
     ("md", "## What the run flags"),
     ("code", """for f in d["flags"]:
     print(f"[{f['level']}] {f['text']}")"""),
-    ("md", """## The published benchmark: not run
+    ("md", """## The published benchmark: passed
 
 Hogeweg, S., Strobel, G. and Hagemann, B. (2022), *Benchmark study for the simulation of Underground Hydrogen Storage
 operations*, Computational Geosciences 26, 1367–1378, https://doi.org/10.1007/s10596-022-10163-5 (CC BY 4.0). The pass
-rule was set before any run; the targets are the article's Table 5. KAI has not run it: the input data's licence is
-unresolved (the repository record says CC BY-NC-SA 4.0, the ReadMe inside says CC BY) and the compositional simulator
-runner is not finished. So hydrogen storage stays **In build**."""),
+rule was set before any run (28 Nov 2026); the targets are the article's Table 5. On 29 Nov 2026 KAI ran the benchmark's
+own decks (TU Clausthal, UHS Benchmark Study v1.0, CC BY; used under CC BY 4.0 by the owner's decision, given that the
+GRO.data record says CC BY-NC-SA 4.0) with its open-DARTS runner. All four recoveries fell inside their bands, so
+hydrogen storage moved from **In build** to **Preview**. The check of that run is in
+[h2-storage-benchmark-hogeweg](../h2-storage-benchmark-hogeweg/)."""),
     ("code", """b = d["benchmark"]
 print(b["rule"])
 for case, t in b["targets"].items():
     print(case, "ECLIPSE", t["ECLIPSE"], "DuMux", t["DuMux"])
 print("status:", b["status"], "-", b["why"])
-assert b["status"] == "not_run" and b["passed"] is None"""),
+for r in b["rows"]:
+    print(f'{r["case"]} {r["metric"]}: KAI {r["kai_pct"]} %, band {r["band_pct"]}, {"inside" if r["inside"] else "outside"}')
+    lo, hi = r["band_pct"]; assert (lo <= r["kai_pct"] <= hi) == r["inside"]
+assert b["status"] == "passed" and b["passed"] is True and all(r["inside"] for r in b["rows"])"""),
     ("md", "## Every number quoted in the README and on the website"),
     ("code", "PUBLISHED = __PUBLISHED__\n" + """c = d["cycles"]
 got = {
@@ -135,7 +142,7 @@ def write_readme(pub: dict) -> None:
     comp = "; ".join(f"{r['cushion']} {100 * r['cycles'][-1]['recovery']:.0f} %" for r in d["cushion_comparison"]["runs"])
     (HERE / "README.md").write_text(f"""# Underground hydrogen storage: a worked example (synthetic store)
 
-**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is In build.**
+**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is a Preview (its published benchmark passed, 29 Nov 2026).**
 
 *How much hydrogen can we cycle through this site, how much cushion gas, what recovery and purity per cycle, and what
 are the losses, with P10–P90?* This case answers it for a **synthetic domed sandstone store made up by KAI** (not a real
@@ -161,14 +168,17 @@ gas saturation and dispersivity. P10 is the low value.
 What it does not do: natural-gas fields with many components, lateral heterogeneity, fingering below the grid scale,
 heat, geochemistry, coupled fault slip. It is a screening tool, not bankable engineering.
 
-## The published benchmark: not run (benchmark status: {pub['benchmark_status']})
+## The published benchmark: passed (benchmark status: {pub['benchmark_status']})
 
 Hogeweg, S., Strobel, G. and Hagemann, B. (2022). Benchmark study for the simulation of Underground Hydrogen Storage
 operations. *Computational Geosciences* 26, 1367–1378. https://doi.org/10.1007/s10596-022-10163-5 (CC BY 4.0).
 
-KAI set its pass rule before any run (the notebook prints it) but has not run the benchmark: the input data's licence
-is unresolved (the GRO.data record says CC BY-NC-SA 4.0, the ReadMe inside the data says CC BY), and the compositional
-simulator runner is not finished. Until it passes, KAI's hydrogen storage stays **In build**.
+KAI set its pass rule before any run (28 Nov 2026). On 29 Nov 2026 it ran the benchmark's own decks (TU Clausthal, UHS
+Benchmark Study v1.0, CC BY; used under CC BY 4.0 by the owner's decision, given that the GRO.data record says
+CC BY-NC-SA 4.0; KAI will correct course if the authors say otherwise) with its open-DARTS runner, and all four
+hydrogen recoveries fell inside their bands. Hydrogen storage is now a **Preview**. The check is in
+[h2-storage-benchmark-hogeweg](../h2-storage-benchmark-hogeweg/). The run proves the engine's compositional runner;
+this example uses the simpler screening model.
 
 ## Files
 
