@@ -1,0 +1,264 @@
+{
+ "case": "Utah FORGE decision chart: full-run checks at 75 m and 800 m",
+ "generated": "2026-11-29T03:13:13+00:00",
+ "credit": "Utah FORGE, U.S. Department of Energy, via the Geothermal Data Repository (OpenEI), CC BY 4.0",
+ "label": "proxy runs: simulated; chart values: surrogate (Gaussian-process regression trained on full proxy runs)",
+ "rule": {
+  "committed": "2026-11-29",
+  "document": "docs/reslab/forge_dual/DECISION_RANGE_RULE.md",
+  "reference_run": "forge-phase6-2026-10-30-30a594b585",
+  "points": {
+   "75": [
+    [
+     75.0,
+     5.0
+    ],
+    [
+     75.0,
+     10.0
+    ]
+   ],
+   "800": [
+    [
+     800.0,
+     20.0
+    ],
+    [
+     800.0,
+     80.0
+    ]
+   ]
+  },
+  "published_points": [
+   [
+    100.0,
+    10.0
+   ],
+   [
+    400.0,
+    40.0
+   ],
+   [
+    600.0,
+    80.0
+   ]
+  ],
+  "members": 8,
+  "member_seed": 77,
+  "run_seed0": 500,
+  "max_abs_dP50_c": "the surrogate's published held-out RMSE (9.7 \u00b0C; the stored value is the limit)",
+  "min_full_runs": 6,
+  "dv1_max_abs_c": 0.05
+ },
+ "tolerance_c": 9.706775841459669,
+ "proxy_T0_c": 207.05818259704816,
+ "slab_distribution": {
+  "median": 180.77390491951135,
+  "factor": 1.3435401933855786
+ },
+ "validity": {
+  "DV1_reproduces_phase6": {
+   "chart_max_abs_c": 0.0,
+   "checks_max_abs_c": 0.0,
+   "pass": true
+  }
+ },
+ "valid": true,
+ "published_checks": [
+  {
+   "spacing_m": 100.0,
+   "rate_kg_s": 10.0,
+   "full_P50_c": 123.8482118314232,
+   "surrogate_P50_c": 126.19537560538211
+  },
+  {
+   "spacing_m": 400.0,
+   "rate_kg_s": 40.0,
+   "full_P50_c": 107.91026466124164,
+   "surrogate_P50_c": 118.33380389311748
+  },
+  {
+   "spacing_m": 600.0,
+   "rate_kg_s": 80.0,
+   "full_P50_c": 85.9881938600071,
+   "surrogate_P50_c": 92.00332745423869
+  }
+ ],
+ "checks": [
+  {
+   "spacing_m": 75.0,
+   "rate_kg_s": 5.0,
+   "full_runs_ok": 8,
+   "full_P50_c": 149.39324899082652,
+   "full_members_c": [
+    125.31792707917151,
+    149.6399238941777,
+    157.30068142212812,
+    157.17595747491688,
+    149.14657408747536,
+    149.10049364115005,
+    151.00258120412903,
+    121.51879049883871
+   ],
+   "surrogate_P50_c": 157.93875136404387,
+   "surrogate_members_c": [
+    139.183251382524,
+    152.99988028149937,
+    159.9939768098362,
+    158.06304165333955,
+    157.81446107474818,
+    160.165392658708,
+    158.92163933368468,
+    145.80268855121415
+   ],
+   "fallback": 0
+  },
+  {
+   "spacing_m": 75.0,
+   "rate_kg_s": 10.0,
+   "full_runs_ok": 8,
+   "full_P50_c": 115.55596293861527,
+   "full_members_c": [
+    97.2751438183274,
+    115.71411203912977,
+    125.5617480702222,
+    119.47602355772356,
+    115.52057119457535,
+    115.59135468265517,
+    112.07958348183315,
+    98.03438722434022
+   ],
+   "surrogate_P50_c": 112.91039421367255,
+   "surrogate_members_c": [
+    96.78235491733417,
+    108.83433920154617,
+    117.25374947677147,
+    112.71683430883218,
+    113.10395411851292,
+    115.7371779044238,
+    114.28402682102045,
+    103.43767465933053
+   ],
+   "fallback": 0
+  },
+  {
+   "spacing_m": 800.0,
+   "rate_kg_s": 20.0,
+   "full_runs_ok": 8,
+   "full_P50_c": 206.91600415933453,
+   "full_members_c": [
+    205.78818980221473,
+    206.96916582120207,
+    208.99424695658035,
+    206.3710074404513,
+    207.33352044368849,
+    206.95243287706808,
+    206.87957544160102,
+    198.67907565932623
+   ],
+   "surrogate_P50_c": 205.28764229718576,
+   "surrogate_members_c": [
+    190.90315332508476,
+    207.24409996893732,
+    209.48570201263857,
+    205.49138709042103,
+    206.40561112738754,
+    205.08389750395048,
+    200.32720466838936,
+    195.78050775888408
+   ],
+   "fallback": 0
+  },
+  {
+   "spacing_m": 800.0,
+   "rate_kg_s": 80.0,
+   "full_runs_ok": 8,
+   "full_P50_c": 98.6926126605965,
+   "full_members_c": [
+    86.61059880409648,
+    112.45234217765066,
+    115.77237574866525,
+    101.6814189865073,
+    99.48440331697928,
+    97.90082200421371,
+    92.22701205947061,
+    91.92305671693192
+   ],
+   "surrogate_P50_c": 110.71880627222382,
+   "surrogate_members_c": [
+    100.37935528728067,
+    113.5648941276629,
+    112.38275669941096,
+    107.60061846862831,
+    112.98120399538742,
+    112.39733226675945,
+    105.46071744740522,
+    109.05485584503668
+   ],
+   "fallback": 0
+  }
+ ],
+ "ends": {
+  "75": {
+   "rows": [
+    {
+     "spacing_m": 75.0,
+     "rate_kg_s": 5.0,
+     "full_P50_c": 149.39324899082652,
+     "surrogate_P50_c": 157.93875136404387,
+     "dP50_c": 8.545502373217346,
+     "fallback": 0,
+     "full_runs_ok": 8,
+     "pass": true
+    },
+    {
+     "spacing_m": 75.0,
+     "rate_kg_s": 10.0,
+     "full_P50_c": 115.55596293861527,
+     "surrogate_P50_c": 112.91039421367255,
+     "dP50_c": -2.64556872494272,
+     "fallback": 0,
+     "full_runs_ok": 8,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  "800": {
+   "rows": [
+    {
+     "spacing_m": 800.0,
+     "rate_kg_s": 20.0,
+     "full_P50_c": 206.91600415933453,
+     "surrogate_P50_c": 205.28764229718576,
+     "dP50_c": -1.628361862148779,
+     "fallback": 0,
+     "full_runs_ok": 8,
+     "pass": true
+    },
+    {
+     "spacing_m": 800.0,
+     "rate_kg_s": 80.0,
+     "full_P50_c": 98.6926126605965,
+     "surrogate_P50_c": 110.71880627222382,
+     "dP50_c": 12.02619361162732,
+     "fallback": 0,
+     "full_runs_ok": 8,
+     "pass": false
+    }
+   ],
+   "pass": false
+  }
+ },
+ "published_trained_range_m": [
+  100.0,
+  600.0
+ ],
+ "trained_range_m": [
+  75.0,
+  600.0
+ ],
+ "verdict": "widened to 75\u2013600 m",
+ "seconds": 617.7,
+ "run_id": "forge-decision-checks-2026-11-29-86064e1cfc"
+}
