@@ -110,6 +110,43 @@ for y, m, col in (("2022", m22, "#2a78d6"), ("2024", m24, "#c9a227")):
     g = np.arange(m.min(), m.max() + 0.1, 0.1); plt.semilogy(g, [(m >= x).sum() for x in g], ".", color=col, label=y)
     plt.axvline(FG["campaigns"][0 if y == "2022" else 1]["mcgarr_mw"], color=col, ls=":")
 plt.xlabel("magnitude (GES MomMag); dotted: McGarr bound"); plt.ylabel("events at or above"); plt.legend(); plt.savefig("figures/forge_seismicity.png"); plt.show()"""),
+("md", "## Follow-ups (29 Nov 2026): the caprock with SHmax and Shmin apart, a first stress–permeability step, and the site's own early stage at FORGE"),
+("code", """CP = B["gm_caprock"]; ci = CP["inputs"]; ch = ci["change_rr_tt_zz_rz"]
+for row in CP["result"]["rows"]:
+    # the hand calculation re-done here by eigenvalues (the engine's rows are closed-form Mohr circles)
+    th = {"no change, radial along SHmax": 0, "radial at 45° from SHmax, no r–z shear": 45}.get(row["case"], 90 if "90°" in row["case"] else 0)
+    d = (0, 0, 0, 0) if row["case"].startswith("no change") else (ch[0], ch[1], ch[2], 0 if "no r–z" in row["case"] else ch[3])
+    sm, tm = gt.mohr_coulomb(gt.caprock_principal(ci["sv"], ci["sH"], ci["sh"], ci["pp"], th, *d), ci["cohesion"], ci["friction"], ci["tensile"])
+    assert abs(sm - row["hand"]["shear"]) < 1e-9 and abs(tm - row["hand"]["tensile"]) < 1e-9, row["case"]; checked += 2
+assert CP["pass"]
+sw = CP["curves"]["sweep"]
+assert min(sw["shear_margin_mpa"]) == CP["result"]["smallest"]["shear_margin_mpa"] or abs(min(sw["shear_margin_mpa"]) - CP["result"]["smallest"]["shear_margin_mpa"]) < 1e-5; checked += 1
+print("caprock: smallest shear margin", round(CP["result"]["smallest"]["shear_margin_mpa"], 3), "MPa with SHmax and Shmin apart;",
+      round(CP["result"]["mean_stress"]["shear_margin_mpa"], 3), "MPa with their mean")
+TW = B["gm_twoway_1d"]; ti = TW["inputs"]; cv = TW["curves"]["pressure"]
+ga = ti["gamma_per_pa"] * ti["alpha"]
+for x, ex in zip(cv["x_over_l"], cv["exact"]):
+    assert abs(gt.kirchhoff_1d(x, ga, ti["p_in_pa"], ti["p_out_pa"]) / 1e6 / ex - 1) < 1e-5; checked += 1   # file rounded to 6 significant digits
+assert TW["pass"]
+print("two-way first step: the fixed-stress loop matches the exact 1-D answer; two-way coupling stays 'not modelled'")
+SE = FG["site_early_stage"]
+z = get("gdr1399"); by = {}
+for n in sorted(z.namelist()):
+    if n.endswith(".xlsx"):
+        by[int(n.split("Stage")[1].split(".")[0])] = np.array(mags(openpyxl.load_workbook(io.BytesIO(z.read(n)), read_only=True).active.iter_rows(values_only=True)))
+BBL = {1: 4261, 2: 2777, 3: 3016}; M3 = 0.158987294928
+for sp in SE["splits"]:
+    me = np.concatenate([by[i] for i in sp["early_stages"]]); ml = np.concatenate([by[i] for i in sp["later_stages"]])
+    mce, mcl = mc_maxc(me), mc_maxc(ml); b, n = b_ml(me, mce)
+    sig = math.log10(n) - math.log10(sum(BBL[i] for i in sp["early_stages"]) * M3) + b * mce
+    mstar = max(mce, mcl)
+    pred = sum(BBL[i] for i in sp["later_stages"]) * M3 * 10 ** (sig - b * mstar)
+    obs = int((ml >= mstar - 1e-9).sum())
+    assert abs(sig - sp["sigma"]) < 1e-9 and abs(pred - sp["predicted"]) < 1e-6 and obs == sp["observed"]; checked += 3
+    assert sp["pass"] == (1 / 3 <= pred / obs <= 3); checked += 1
+    print(f"stages {sp['early_stages']} → {sp['later_stages']}: predicted {pred:.0f}, recorded {obs}, ratio {pred / obs:.2f}", "pass" if sp["pass"] else "FAIL")
+assert SE["pass"] == all(sp["pass"] for sp in SE["splits"])
+print("site early-stage check:", "passes" if SE["pass"] else "fails (shown as it is)")"""),
 ("code", """print(f"{checked} numbers checked; every benchmark pass flag follows its rule.")"""),
 ]
 
