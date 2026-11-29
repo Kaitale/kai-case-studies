@@ -145,6 +145,16 @@ stimulations; Pason surface data and Spartek/Badger downhole PT gauge runs, 61.5
 DOI 10.15121/1542650, https://gdr.openei.org/submissions/1149). It is the source to use for the 2019 58-32 falloffs if
 wanted; its downhole gauges are said to have failed in 2019 (Xing et al. 2020, read through a web reader, not verified).
 
+**Checked again on 29 November 2026, before any analysis, and stopped.** The comparison needs the depth of the
+downhole gauge. The submission's record (GDR 1149; also its OSTI record 1542650 and its data.gov catalogue record,
+which carry the same file list and the licence https://creativecommons.org/licenses/by/4.0/) describes 16 files: Pason
+surface data for the open-hole, lower-perforation and upper-perforation stimulations, and Spartek memory
+pressure-temperature gauge runs (one "below the packer"; "the upper tool failed sometime on 30 April"). No gauge depth,
+packer depth or perforation depth is stated in the description or in any file description. The licence is verified;
+the gauge depth is not. Under this case's rule the 2019 falloffs are therefore not interpreted and no file was
+downloaded. What would settle it: a stated gauge (or packer) depth in the files' own readme texts or in a Utah FORGE
+report, read and quoted with its page.
+
 ### External publication (not GDR)
 
 Xing, P., McLennan, J., Moore, J. (2020). In-Situ Stress Measurements at the Utah Frontier Observatory for Research in
