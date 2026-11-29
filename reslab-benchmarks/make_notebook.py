@@ -52,8 +52,14 @@ for b in E["benchmarks"]:
         rows.append({"benchmark": b["name"], "check": m["label"], "result": m["value"], "limit": lim, "unit": m["unit"], "pass": m["pass"]})
     assert b["pass"] == all(m["pass"] for m in b["metrics"]) and b["metrics"], b["id"]
 assert s["passed"] == sum(b["pass"] for b in E["benchmarks"]) and s["benchmarks"] == len(E["benchmarks"])
-assert s["exact_answers"] == sum(b["exact_answer"] for b in E["benchmarks"]) == 6
-assert s["all_pass"] and s["passed"] == 9, "a benchmark failed its pre-set rule"
+assert s["exact_answers"] == sum(b["exact_answer"] for b in E["benchmarks"])
+# the Reservoir Lab (hot water) benchmarks must all pass; the two-phase group (phase 8, In build) is shown with its
+# failures in ../geothermal-two-phase (rules set before running, never loosened)
+A = [b for b in E["benchmarks"] if b.get("group") != "two_phase"]
+assert sum(b["exact_answer"] for b in A) == 6
+assert len(A) == 9 and all(b["pass"] for b in A), "a Reservoir Lab benchmark failed its pre-set rule"
+TP = [b for b in E["benchmarks"] if b.get("group") == "two_phase"]
+print(f"two-phase group (in build): {sum(b['pass'] for b in TP)} of {len(TP)} pass")
 pd.set_option("display.max_colwidth", 70)
 pd.DataFrame(rows)"""
 

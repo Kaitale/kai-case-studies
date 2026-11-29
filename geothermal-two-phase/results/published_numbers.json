@@ -1,0 +1,8 @@
+{
+ "benchmarks": 10,
+ "benchmarks_passed": 3,
+ "two_phase_modelled": false,
+ "members": 6,
+ "mwe_start_p50": 10.1,
+ "mwe_end_p50": 10.1
+}
