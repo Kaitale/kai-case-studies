@@ -86,4 +86,37 @@ for a, k, lab in ((ax[0], "plume_area_km2", "Plume footprint (km²)"), (ax[1], "
 fig.tight_layout(); fig.savefig("figures/reference_case.png", dpi=120)"""),
 ]
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
+nb.cells += [
+md("""## 5. SPE11B on finer grids (each with its own rule, set before its run)
+
+The 50 m result above stays as it is. A 25 m grid (336 × 48) was run under a new rule of 29 Nov 2026; a 16.7 m grid
+(504 × 72) under another, which open-DARTS could not take past the start of injection, so it is not scored."""),
+code("""for g in B.get("spe11b_grids", []):
+    extra = f'{g["in_p10_p90"]}/8 inside P10–P90, {g["in_min_max"]}/8 inside min–max' if "in_p10_p90" in g else g.get("note", "")
+    print(f'{g["grid"]:20s} rule {g["rule"]:28s} {g["verdict"]:10s} {extra}')
+    if "rows" in g and g["verdict"] != "not scored":
+        nb_ = sum(r["in_p10_p90"] for r in g["rows"]); nr = sum(r["in_min_max"] for r in g["rows"])
+        assert (nb_, nr) == (g["in_p10_p90"], g["in_min_max"])
+        assert g["verdict"] == ("pass" if nb_ == 8 else "partial" if nb_ >= 6 and nr == 8 else "fail")
+print(B.get("spe11b_immobile_check", ""))"""),
+md("""## 6. Class et al. (2009), Problem 1.1: leakage through an abandoned well
+
+KAI's own finite-volume solver (not open source) on the problem as the paper sets it. The published values are Table 8 of
+the authors' accepted manuscript (University of Stuttgart OPUS, doi:10.18419/opus-17748). Rule, set before the run: the
+maximum leakage and its time inside the range of the thirteen published codes."""),
+code("""C9 = B["class2009"]
+T8 = C9["table8"]
+mx = [r[1] for r in T8]; tm = [r[2] for r in T8]
+for label, run in (("scored grid", C9["kai"]), ("finer grid (later rule)", C9.get("kai_fine_grid")), ("coarse grid (not scored)", C9.get("kai_coarse_grid"))):
+    if not run: continue
+    inside = min(mx) <= round(run["max_leakage_pct"], 3) <= max(mx) and min(tm) <= run["time_of_max_days"] <= max(tm)
+    print(f'{label:26s} max {run["max_leakage_pct"]:.3f} % at day {run["time_of_max_days"]:.0f}; 1000 d {run["leakage_1000d_pct"]:.3f} %; '
+          f'arrival day {run["arrival_days"]:.1f}  -> {"inside" if inside else "outside"} {min(mx)}–{max(mx)} % / {min(tm)}–{max(tm)} d')
+    if label == "scored grid": assert inside == C9["pass"]
+    if label.startswith("finer"): assert inside == run["pass"]
+s = C9["series"]
+plt.figure(figsize=(7, 3.4)); plt.plot(s["t_days"], s["leakage_pct"], "k", label="KAI (scored grid)")
+plt.axhspan(min(mx), max(mx), alpha=.2, label="published max. leakage range"); plt.xlabel("days"); plt.ylabel("leakage, % of injection")
+plt.legend(fontsize=8); plt.tight_layout(); plt.savefig("figures/class2009_leakage.png", dpi=120)"""),
+]
 nbf.write(nb, "01_co2_benchmarks.ipynb")

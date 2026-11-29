@@ -8,5 +8,5 @@
  "purity_first_p50_pct": 84.7,
  "purity_last_p50_pct": 97.2,
  "working_gas_last_p50_gwh": 251,
- "benchmark_status": "not_run"
+ "benchmark_status": "passed"
 }

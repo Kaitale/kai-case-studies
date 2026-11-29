@@ -1,6 +1,6 @@
 # Underground hydrogen storage: a worked example (synthetic store)
 
-**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is In build.**
+**KAI-GeoEnergy · screening, not bankable engineering · hydrogen storage is a Preview (its published benchmark passed, 29 Nov 2026).**
 
 *How much hydrogen can we cycle through this site, how much cushion gas, what recovery and purity per cycle, and what
 are the losses, with P10–P90?* This case answers it for a **synthetic domed sandstone store made up by KAI** (not a real
@@ -26,14 +26,17 @@ gas saturation and dispersivity. P10 is the low value.
 What it does not do: natural-gas fields with many components, lateral heterogeneity, fingering below the grid scale,
 heat, geochemistry, coupled fault slip. It is a screening tool, not bankable engineering.
 
-## The published benchmark: not run (benchmark status: not_run)
+## The published benchmark: passed (benchmark status: passed)
 
 Hogeweg, S., Strobel, G. and Hagemann, B. (2022). Benchmark study for the simulation of Underground Hydrogen Storage
 operations. *Computational Geosciences* 26, 1367–1378. https://doi.org/10.1007/s10596-022-10163-5 (CC BY 4.0).
 
-KAI set its pass rule before any run (the notebook prints it) but has not run the benchmark: the input data's licence
-is unresolved (the GRO.data record says CC BY-NC-SA 4.0, the ReadMe inside the data says CC BY), and the compositional
-simulator runner is not finished. Until it passes, KAI's hydrogen storage stays **In build**.
+KAI set its pass rule before any run (28 Nov 2026). On 29 Nov 2026 it ran the benchmark's own decks (TU Clausthal, UHS
+Benchmark Study v1.0, CC BY; used under CC BY 4.0 by the owner's decision, given that the GRO.data record says
+CC BY-NC-SA 4.0; KAI will correct course if the authors say otherwise) with its open-DARTS runner, and all four
+hydrogen recoveries fell inside their bands. Hydrogen storage is now a **Preview**. The check is in
+[h2-storage-benchmark-hogeweg](../h2-storage-benchmark-hogeweg/). The run proves the engine's compositional runner;
+this example uses the simpler screening model.
 
 ## Files
 
