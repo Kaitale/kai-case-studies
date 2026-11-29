@@ -24,8 +24,9 @@ studio reads real FORGE tests the way the operators' own reports do.
 * [The notebook](01_forge_well_tests.ipynb) checks that file against the CSVs (SHA-256) and the published numbers in
   [PUBLISHED.md](PUBLISHED.md) (each quoted with its page), and asserts every number above.
 * The thresholds (ISIP within 3 %, closure within 5 %, and "agree" on 16A meaning no closure on the G plot) were set
-  before the data were analysed. `results/welltest_benchmarks.json` is the studio's benchmark run (11 of 13 pass the
-  rules set before it; the two that fail are shown on the benchmarks page).
+  before the data were analysed. `results/welltest_benchmarks.json` is the studio's benchmark run (13 of 15 pass the
+  rules set before each was run; the two that fail are shown on the benchmarks page, beside the two corrected rules
+  added on 29 Nov 2026).
 
 ## What it does not show
 
