@@ -38,5 +38,8 @@ studio reads real FORGE tests the way the operators' own reports do.
 * 16A stage 1 is a surface record; the CSM permeability (0.492 mD from linear flow on a bottom-hole pressure) is not
   reproduced, because the bottom-hole conversion is not stated in the source.
 * The 58-32 tests (GDR 1109) are in `data/` but not interpreted: the gauge depth is not stated in the submission.
+* The 2019 58-32 tests (GDR 1149, "Utah FORGE: Well 58-32 Stimulation Data", CC BY 4.0 on its page, read on
+  29 November 2026) are not interpreted either: the page names Pason surface instruments and Spartek memory gauges
+  (one "below the packer") but gives no gauge depth, so the comparison was not started.
 
 No partnership with Utah FORGE or the U.S. Department of Energy is implied; the data are public.
