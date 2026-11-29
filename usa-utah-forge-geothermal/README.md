@@ -16,6 +16,7 @@ asks the question a geothermal client pays for: *what will a well pair deliver o
 | [5 · Decision chart](05_decision_chart.ipynb) | This well pair is a test bed, not a power plant: what spacing would a 30-year doublet need? | To keep ≥ 198.6 °C for 30 years: about **320 m** at 10 kg/s (P10 case 470 m), **630 m** at 20 kg/s (780 m), and more than 800 m at 40 kg/s and above. With the temperature model corrected at the wells (notebook 7) the threshold becomes ≥ 192.4 °C: about **320 m** at 10 kg/s (P10 case 460 m) and **620 m** at 20 kg/s (780 m); held-out error 9.7 °C RMSE. Sobol (before the correction): rate and spacing first, then the thickness of the stimulated network. *Surrogate of simulated proxy runs*; held-out error 10 °C RMSE |
 | [6 · Phase 5 follow-ups](06_phase5_followups.ipynb) | Does local thermal non-equilibrium explain the last +11 °C? Does a front correction fix coarse-model breakthrough? Is there a local Shmin? Does the 16B gauge (GDR 1608) agree with the temperature model? | A dual-continuum (LTNE) model, refitted to the August pressures, leaves **+4.5 °C** (−2.2 to +10.8) of the 11 °C; the 16B gauge says the temperature model is about **+6 °C** hot there. The front correction **fails** the rule set in advance (corrected breakthrough 11–20 % early), so coarse-model breakthrough is not quoted. No closure at 16A (GDR 1408); with the 16B minifracs (GDR 1596) the highest rate is **< 5**, **11.8** or **16.2 kg/s** (as measured / cooling-adjusted mid / high) against **9.6** with GDR 1222. *Simulated* |
 | [7 · Temperature model, corrected](07_geotherm_correction.ipynb) | Is the FORGE temperature model right at the wells, and what changes when the forecasts correct for it? | Blind against the 16A log of August 2021 (GDR 1421), the model is **+5.9 °C** hot in the 16A open hole and **+8.2 °C** at the depths where 16B produces. The local correction is **+5.9 °C** (P10–P90 5.1–6.7) on average between the wells. With it, the start at 10 kg/s falls **213.7 → 206.8 °C**, the 30-year temperature **129.2 → 126.5 °C** (113.5–142.9), heat after 30 years **2.9 → 2.8 MWth**, and the August 2024 misfit **+11.2 → +4.4 °C** (2.7–5.9). The pressure limit hardly moves (GDR 1222: **9.8 kg/s**); with the 16B minifracs as measured it is **4.9 kg/s** (3.6–6.1). *Simulated* |
+| [8 · Tracer versus heat](08_tracer_versus_heat.ipynb) | Does the tracer misfit change the heat results? (pass rule [08_PASS_RULE.md](08_PASS_RULE.md), committed before the run) | Matching the 2024 tracers (first detection 4.5–10.5 h, GDR 1701) needs a transport aperture **53–127 ×** the pressure-fitted one (ensemble P50s), with heat conducting out of the rock blocks (dual continuum). The 30-year temperature holds (within **2.5 °C** of the published case at 5, 10 and 20 kg/s) but thermal breakthrough comes **49–87 %** earlier: **the rule fails**, so "barely changes the heat results" is withdrawn. The transport aperture alone changes almost nothing (≤ 0.06 °C, ≤ 3 %); the change comes from the heat model. Also: the decision chart's trained range (**100–600 m**, its full-run checks) and the 16A/16B distance (**96 m**, 90–101 m, along the open intervals). *Simulated* |
 
 ![Depth to the granitoid and a section through 58-32](figures/forge_structure.png)
 
@@ -30,6 +31,8 @@ asks the question a geothermal client pays for: *what will a well pair deliver o
 ![The upscaling check: 70 m against 23.3 m, one dot per member (simulated)](figures/forge_upscaling.png)
 
 ![Decision chart: spacing × rate against the 30-year temperature (surrogate)](figures/forge_decision_chart.png)
+
+![Tracer-matched transport aperture against the published case (simulated)](figures/forge_tracer_vs_heat.png)
 
 ## Data
 
@@ -94,6 +97,8 @@ results in `results/kai_engine_phase5.json`). It re-runs the phase 4 members unc
 * the GDR 1608 gauge in 16B as a static temperature check (with its °C to °F switch on 2 April 2024 handled).
 `make_notebooks_phase5.py` builds it.
 
+Notebook 8 shows the phase 7 D runs (`kai-engine reference forge-phase7d --phase4 results/kai_engine_phase4.json --phase5 results/kai_engine_phase5.json --phase6 results/kai_engine_phase6.json`; results in `results/kai_engine_phase7d.json`, run id inside). Each phase 6 member keeps its pressure-fitted (hydraulic) aperture and gets a separate transport/storage aperture b_t = f · b_h, matched to the 2024 tracer arrival, with the phase 5 dual-continuum heat model; the 30-year doublet is re-run at 5, 10 and 20 kg/s and scored against the published case by the rule in `08_PASS_RULE.md`. `make_notebooks_phase7d.py` builds it.
+
 Notebook 7 shows the phase 6 runs (`kai-engine reference forge-phase6 --phase4 results/kai_engine_phase4.json --phase5
 results/kai_engine_phase5.json`; results in `results/kai_engine_phase6.json`, run id inside). It recomputes the
 model-versus-log check along 16A from `data/temp_16A_gdr1421_5m.csv`, shows the correction and its check against the
@@ -114,7 +119,10 @@ answers questions on this case. `make_notebooks_phase6.py` builds it.
   * Barton–Bandis uses assumed stiffness and closure, with σn = Shmin. Fractures do not grow, slip or open thermally.
   * The 16B DTS fails an energy-balance check and is not used to fit.
   * The decision chart rests on a proxy that assumes stimulation scales with spacing. Its values are surrogate values,
-    with a 10 °C held-out error.
+    with a 10 °C held-out error. Its trained range is 100–600 m (the full-run checks, notebook 8); outside it the chart is
+    extrapolated, and everywhere it assumes a connected stimulated network like today's at that spacing.
+* Phase 7 D: with the tracer matched, breakthrough comes 49–87 % earlier than the published forecasts (notebook 8); the
+  30-year temperatures hold within 2.5 °C. Read the published breakthrough times as optimistic.
 
 ## What this becomes in KAI
 
