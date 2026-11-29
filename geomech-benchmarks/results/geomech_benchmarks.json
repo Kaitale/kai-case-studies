@@ -2,21 +2,22 @@
  "schema": "kai.benchmarks/1",
  "section": "geomechanics",
  "title": "KAI-GeoEnergy geomechanics benchmarks",
- "generated": "2026-11-28T21:50:55Z",
+ "generated": "2026-11-29T07:32:26Z",
  "engine": {
-  "commit": "ab528da765151e84b074b5ce4cd9a2fb9ef10e88",
+  "commit": "7df79dbd1f42ee5f637da00c2b1e437f06a65f77",
   "python": "3.13.18",
   "numpy": "2.5.3",
   "opengeosys": "6.5.9 (BSD-3-Clause, separate process)"
  },
  "label": "Benchmarks of KAI-GeoEnergy's coupled geomechanics: OpenGeoSys 6 results scored against exact answers, the frictional screener and a published table; Utah FORGE seismicity compared with the screening estimates. Pass rules were set before running. Screening: magnitudes are bounds and estimates, not predictions. The McGarr bound is an upper limit for ruptures held to the stimulated volume; ruptures that run away on a stressed fault are not bounded by it. Event counts are expected values from the seismogenic index and Gutenberg–Richter, not forecasts of when or where.",
  "summary": {
-  "benchmarks": 7,
-  "passed": 7,
-  "exact_answers": 6,
-  "exact_passed": 6,
+  "benchmarks": 9,
+  "passed": 9,
+  "exact_answers": 8,
+  "exact_passed": 8,
   "all_pass": true,
-  "forge_pass": false
+  "forge_pass": false,
+  "forge_site_pass": false
  },
  "benchmarks": [
   {
@@ -195,7 +196,7 @@
     "cv_m2_s": 0.0012000000000000001,
     "M_pa": 1200000.0
    },
-   "ogs_seconds": 1.51,
+   "ogs_seconds": 1.5,
    "exact_answer": true,
    "seconds": 1.6
   },
@@ -884,9 +885,9 @@
     "t_peak_sim": 0.07200000000000001,
     "t_peak_exact": 0.07200000000000001
    },
-   "ogs_seconds": 45.58,
+   "ogs_seconds": 49.89,
    "exact_answer": true,
-   "seconds": 49.4
+   "seconds": 53.7
   },
   {
    "id": "gm_geertsma",
@@ -1054,9 +1055,9 @@
      }
     ]
    },
-   "ogs_seconds": 92.97,
+   "ogs_seconds": 118.75,
    "exact_answer": true,
-   "seconds": 94.1
+   "seconds": 120.1
   },
   {
    "id": "gm_thermoelastic",
@@ -1346,9 +1347,9 @@
     ],
     "inside_stress_pa": 3333333.3333333335
    },
-   "ogs_seconds": 3.78,
+   "ogs_seconds": 4.09,
    "exact_answer": true,
-   "seconds": 4.1
+   "seconds": 4.5
   },
   {
    "id": "gm_fault_stress",
@@ -1522,9 +1523,9 @@
      0.282032
     ]
    },
-   "ogs_seconds": 5.07,
+   "ogs_seconds": 5.68,
    "exact_answer": true,
-   "seconds": 5.5
+   "seconds": 6.2
   },
   {
    "id": "gm_zero_coupling",
@@ -1873,6 +1874,290 @@
    },
    "exact_answer": false,
    "seconds": 0.0
+  },
+  {
+   "id": "gm_caprock",
+   "name": "Caprock check with SHmax and Shmin kept apart, against a hand calculation",
+   "citation": "Jaeger, J.C., Cook, N.G.W. and Zimmerman, R.W. (2007). Fundamentals of Rock Mechanics, 4th ed. (Mohr's circle and the Mohr–Coulomb criterion); KAI's own closed-form working, kai_engine caprock.py.",
+   "checks": "Shear and tensile margins in the caprock from the full stress tensor, in every direction around the well.",
+   "rule": "Caprock check with SHmax and Shmin separately (not their mean): at a caprock point the Mohr–Coulomb shear margin c·cos φ + σm'·sin φ − τmax and the tensile margin σ3' + T0 from the full stress tensor equal a hand calculation by closed-form Mohr circles within 1e-9 MPa in four cases: (1) no stress change, radial direction along SHmax; (2) a stress change with r–z shear, radial along SHmax (circle in the r–z plane, the hoop stress on Shmin); (3) the same change, radial at 90° from SHmax; (4) radial at 45° with no r–z shear (horizontal circle with shear (Shmin − SHmax)/2). With SHmax = Shmin the check equals the earlier mean-stress check within 1e-12 MPa at every swept direction, and the reported margin is the smallest over the swept directions (0° to 90° from SHmax in 15° steps)",
+   "rule_values": {
+    "hand_abs_mpa": 1e-09,
+    "isotropic_abs_mpa": 1e-12
+   },
+   "metrics": [
+    {
+     "label": "max |KAI − hand calculation| over 4 cases (MPa)",
+     "value": 3.55271e-15,
+     "limit": 1e-09,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "SHmax = Shmin: max |new − mean-stress check| over the sweep (MPa)",
+     "value": 3.55271e-15,
+     "limit": 1e-12,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "reported margins that are not the smallest of the sweep",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "curves": {
+    "sweep": {
+     "theta_deg": [
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "shear_margin_mpa": [
+      6.70185,
+      6.80501,
+      7.09474,
+      7.51207,
+      7.9603,
+      8.31346,
+      8.4492
+     ],
+     "tensile_margin_mpa": [
+      13.2,
+      13.3204,
+      13.6598,
+      14.1519,
+      14.6843,
+      15.1064,
+      15.2692
+     ]
+    }
+   },
+   "note": "Example stresses (MPa): Sv 50, SHmax 44, Shmin 32, Pp 20; with the stress change the smallest shear margin is 6.702 MPa at 0° from SHmax and the smallest tensile margin 13.200 MPa; the earlier mean-stress check gave 11.570 and 19.200 MPa.",
+   "section": "geomechanics",
+   "inputs": {
+    "sv": 50.0,
+    "sH": 44.0,
+    "sh": 32.0,
+    "pp": 20.0,
+    "cohesion": 5.0,
+    "friction": 0.75,
+    "tensile": 2.0,
+    "change_rr_tt_zz_rz": [
+     1.5,
+     -0.8,
+     0.6,
+     2.0
+    ]
+   },
+   "result": {
+    "rows": [
+     {
+      "case": "no change, radial along SHmax",
+      "steps": "σ' = 30, 24, 12",
+      "hand": {
+       "s1": 30.0,
+       "s3": 12.0,
+       "shear": 7.600000000000001,
+       "tensile": 14.0
+      },
+      "kai": {
+       "s1": 30.0,
+       "s3": 12.0,
+       "shear": 7.600000000000001,
+       "tensile": 14.0
+      },
+      "diff_mpa": 0.0
+     },
+     {
+      "case": "change with r–z shear, radial at 0° from SHmax",
+      "steps": "r–z circle: centre 28.05, radius √(2.55² + 2²); hoop 11.2",
+      "hand": {
+       "s1": 31.290756084619762,
+       "s3": 11.2,
+       "shear": 6.7018487830760485,
+       "tensile": 13.2
+      },
+      "kai": {
+       "s1": 31.29075608461976,
+       "s3": 11.199999999999996,
+       "shear": 6.701848783076045,
+       "tensile": 13.199999999999996
+      },
+      "diff_mpa": 3.552713678800501e-15
+     },
+     {
+      "case": "change with r–z shear, radial at 90° from SHmax",
+      "steps": "r–z circle: centre 22.05, radius √(8.55² + 2²); hoop 23.2",
+      "hand": {
+       "s1": 30.830802924562196,
+       "s3": 13.269197075437805,
+       "shear": 8.449197075437805,
+       "tensile": 15.269197075437805
+      },
+      "kai": {
+       "s1": 30.830802924562192,
+       "s3": 13.269197075437805,
+       "shear": 8.449197075437803,
+       "tensile": 15.269197075437805
+      },
+      "diff_mpa": 3.552713678800501e-15
+     },
+     {
+      "case": "radial at 45° from SHmax, no r–z shear",
+      "steps": "horizontal circle: centre 18.35, radius √(1.15² + -6²); vertical 30.6",
+      "hand": {
+       "s1": 30.6,
+       "s3": 12.240785647892196,
+       "shear": 7.672628518313754,
+       "tensile": 14.240785647892196
+      },
+      "kai": {
+       "s1": 30.6,
+       "s3": 12.240785647892192,
+       "shear": 7.672628518313752,
+       "tensile": 14.240785647892192
+      },
+      "diff_mpa": 3.552713678800501e-15
+     }
+    ],
+    "smallest": {
+     "shear_margin_mpa": 6.701848783076045,
+     "tensile_margin_mpa": 13.199999999999996,
+     "shear_at_deg": 0.0,
+     "tensile_at_deg": 0.0
+    },
+    "mean_stress": {
+     "shear_margin_mpa": 11.570127125491902,
+     "tensile_margin_mpa": 19.2
+    }
+   },
+   "exact_answer": true,
+   "seconds": 0.0
+  },
+  {
+   "id": "gm_twoway_1d",
+   "name": "Stress-dependent permeability, first step: fixed-stress iteration in 1-D",
+   "citation": "Exact answer by the Kirchhoff transform of d/dx(k(p) dp/dx) = 0 with k = k0·exp(γ α (p − p0)) (the Kirchhoff transformation; Carslaw, H.S. and Jaeger, J.C., 1959, Conduction of Heat in Solids, 2nd ed.); an exponential stress–permeability law of the kind used by Rutqvist, J. et al. (2002). Int. J. Rock Mech. Min. Sci. 39, 429–442.",
+   "checks": "The loop a two-way run needs (stress → permeability → pressure → stress) converges to the exact answer.",
+   "rule": "First step toward two-way coupling (stress → permeability), not the product's coupled run: steady 1-D flow through a column in uniaxial strain under constant total stress, with permeability k = k0·exp(−γ Δσ') and Δσ' = −α Δp, solved by a fixed-stress (Picard) iteration between the stress update and KAI's own finite-volume flow solve on 50 cells with γ α (p_in − p_out) = 2: pressure at 9 inner points within 1 % of the pressure drop of the exact answer (Kirchhoff transform), the flow rate within 1 % of the exact rate, and with γ = 0 the linear Darcy profile within 1e-9 of the drop. Passing this does not move two_way_geomech out of 'not modelled'",
+   "rule_values": {
+    "p_rel_of_drop": 0.01,
+    "rate_rel": 0.01,
+    "linear_abs_of_drop": 1e-09
+   },
+   "metrics": [
+    {
+     "label": "max |Δp| at 9 inner points / pressure drop",
+     "value": 0.000699683,
+     "limit": 0.01,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "|flow rate − exact| / exact",
+     "value": 9.20394e-05,
+     "limit": 0.01,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "γ = 0: max |Δp| / pressure drop against the linear profile",
+     "value": 1.56462e-14,
+     "limit": 1e-09,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    },
+    {
+     "label": "iteration converged (0 = yes)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "",
+     "kind": "abs",
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "curves": {
+    "pressure": {
+     "x_over_l": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "kai": [
+      29.5474,
+      29.0502,
+      28.498,
+      27.8771,
+      27.168,
+      26.3414,
+      25.3504,
+      24.1127,
+      22.4631
+     ],
+     "exact": [
+      29.5478,
+      29.0507,
+      28.4985,
+      27.8778,
+      27.1689,
+      26.3427,
+      25.3523,
+      24.1161,
+      22.4701
+     ],
+     "stress_blind": [
+      29.0,
+      28.0,
+      27.0,
+      26.0,
+      25.0,
+      24.0,
+      23.0,
+      22.0,
+      21.0
+     ]
+    }
+   },
+   "note": "A first step only. It proves the iteration and the law on a problem with an exact answer; it is not wired into coupled runs, and two-way coupling stays 'not modelled' (docs/geomech/TWO_WAY.md). γ α Δp = 2: the permeability at the inlet is 7.39 × that at the outlet; the flow rate is 3.19 × the stress-blind rate.",
+   "section": "geomechanics",
+   "inputs": {
+    "k0_m2": 1e-14,
+    "gamma_per_pa": 2e-07,
+    "alpha": 1.0,
+    "p_in_pa": 30000000.0,
+    "p_out_pa": 20000000.0,
+    "length_m": 100.0,
+    "cells": 50
+   },
+   "result": {
+    "iterations": 24,
+    "q_kai_m_s": 3.1942340268772075e-06,
+    "q_exact_m_s": 3.1945280494653252e-06,
+    "q_stress_blind_m_s": 1e-06
+   },
+   "exact_answer": true,
+   "seconds": 0.0
   }
  ],
  "forge_seismicity": {
@@ -1894,6 +2179,64 @@
     "value": 0.25427111129189967
    }
   ],
+  "site_early_stage": {
+   "rule": "Utah FORGE, April 2022 stimulation of 16A(78)-32, whose three stage volumes are published (4,261, 2,777 and 3,016 bbl, Xing et al. 2023) and whose stages were recorded by one network in one campaign: the seismogenic index Σ and b fitted on the early stage alone (completeness by maximum curvature + 0.2 on that stage's own events, b by maximum likelihood above it, the stage's own volume) predict the count of events in the later stages, at or above the larger of the two completeness magnitudes, within a factor of 3. Two splits, both must hold: (A) stage 1 → stages 2 and 3; (B) stages 1 and 2 → stage 3. A split whose early stage has fewer than 20 events at or above its completeness magnitude cannot be fitted and counts as failed. The 2024 campaign is not split: no per-stage injected volumes were found in a public source that could be checked (GDR 1674 gives none)",
+   "pass": false,
+   "splits": [
+    {
+     "split": "A",
+     "early_stages": [
+      1
+     ],
+     "later_stages": [
+      2,
+      3
+     ],
+     "early_volume_m3": 677.4448636882081,
+     "later_volume_m3": 921.0133995179041,
+     "early_events": 210,
+     "later_events": 2378,
+     "mc_early": -0.9000000000000001,
+     "mc_later": -1.2,
+     "n_early_at_or_above_mc": 126,
+     "b_early": 1.5492951506174883,
+     "b_se": 0.10775117074700402,
+     "sigma": -2.124869044788489,
+     "m_counted_from": -0.9000000000000001,
+     "predicted": 171.30204177423147,
+     "observed": 407,
+     "ratio_predicted_over_observed": 0.42088953752882424,
+     "pass": true
+    },
+    {
+     "split": "B",
+     "early_stages": [
+      1,
+      2
+     ],
+     "later_stages": [
+      3
+     ],
+     "early_volume_m3": 1118.952581703264,
+     "later_volume_m3": 479.505681502848,
+     "early_events": 1157,
+     "later_events": 1431,
+     "mc_early": -1.4000000000000001,
+     "mc_later": -1.2,
+     "n_early_at_or_above_mc": 469,
+     "b_early": 1.1608908951732646,
+     "b_se": 0.04446278385816403,
+     "sigma": -2.002886093176519,
+     "m_counted_from": -1.2,
+     "predicted": 117.75429004416075,
+     "observed": 780,
+     "ratio_predicted_over_observed": 0.15096703851815482,
+     "pass": false
+    }
+   ],
+   "volumes_source": "Xing et al. 2023, SGP-TR-224 (stages 4,261, 2,777 and 3,016 bbl)",
+   "note": "One campaign, one network, three stages: how far the site's own early stage carries. The 2024 campaign is not split because no per-stage volumes were found in a public source that could be checked. Counts are expected values, not forecasts."
+  },
   "campaigns": [
    {
     "year": "2022",
@@ -2127,5 +2470,5 @@
   "note": "The two campaigns were monitored by GES with downhole geophones (2022: 58-32; 2024: wells 56 and 78B), so their magnitudes and completeness differ; the comparison says how far a 2022 fit carries, not how good the model is."
  },
  "known_failures": [],
- "seconds": 155.1
+ "seconds": 186.6
 }
