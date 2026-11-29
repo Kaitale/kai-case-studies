@@ -241,3 +241,20 @@ Energy, via the Geothermal Data Repository (OpenEI), CC BY 4.0.*
 | `langley_wells.csv.gz` | `7144325f3b8ea82025b0c9a5a0f4da2ff57ffd54b1330ee6cb1056941e6a61d0` |
 | `langley_lithology.csv.gz` | `2429edd55a3c5d0bb4cfc3a10418588b61f61174bb609f28b539c9a3722591a1` |
 | `uganda_waterpoints_nakasongola_luwero.csv` | `0b425f1c37dacbda67ec60b2222eed9caf78888e72ab3c14218fa1af276c7c93` |
+
+## USA: Utah FORGE well tests, clean files (`usa-utah-forge-well-tests/data/`)
+
+Written by `usa-utah-forge-well-tests/build_data.py` from the GDR sources listed in that case's DATA.md; checksums of the committed files (added 29 Nov 2026 so the data check covers them).
+
+| File | SHA-256 |
+|---|---|
+| `16A_stage1_surface.csv` | `4e5464eaa92ba4e7653431477014a8750837ffaede957c652915ffc16250711b` |
+| `16B_MF1_downhole.csv` | `69470943550dddb2ad12a97d9b0e5930b625634157d7f5ad3bab5b71111f7039` |
+| `16B_MF2_downhole.csv` | `b059ea61857e9f0c64d18836945718d49cdc7a1474d2bcb6591f47677b3a543e` |
+| `16B_MF3_downhole.csv` | `a88d81e3a62608af117dcadc4de6965fd9bd916becd6ebd27cbd748d96187bf5` |
+| `16B_MF4_downhole.csv` | `6bffc94633a2d63395b649c9eed533460755a2a7f0a3fbdba791de08c9b7c91d` |
+| `16B_MF5_downhole.csv` | `deef49bb21438a2b28eff28fb2bfb935cb9bb04906f1a4d5820a88ea1b5503ec` |
+| `16B_MF6_downhole.csv` | `05bc65929d2ca057ee3dedec7b78dfae6da8f521f3b003a6a986b294b4c7ad31` |
+| `16B_MF7_downhole.csv` | `812fa6e29102aa09c2ffff5c4e5ed6dcf3ef2616a5cb29c511f4393795dda6b7` |
+| `58-32_2017_downhole.csv` | `83d50bdd0c96bb81eb588b4bbe3978884e58f39809a48c9b16a0a8c2d4594d0d` |
+| `conversions.json` | `9aa87df730e59585e83b5b4bf38649f31b3534033aba718966b3221d9f487dad` |
