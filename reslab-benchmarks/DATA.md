@@ -13,5 +13,5 @@ at run time and checked against these SHA-256 values (pinned in kai-engine, 30 O
 
 | Output | SHA-256 |
 |---|---|
-| `results/reslab_benchmarks.json` (engine commit `6796b567`, run 2026-11-28T16:43:33Z) | `9002e9533d335969ad9a38aee7cd0967909b995db5d711b08e35455645aa26d4` |
+| `results/reslab_benchmarks.json` (engine commit `eae31d43`, run 2026-11-29T08:43:54Z; the nine Reservoir Lab entries are kept from the run of 2026-11-28, the two-phase group is new) | `18984f1544ed2abb27c40308cfad68095fa99656935cdcd0b8231bf5a5231714` |
 | `../usa-utah-forge-geothermal/results/kai_engine_phase5.json` (the known failure's source) | `09416681333e09e48136760a8dacfc09cddc68851ad026cd7c28d48c555085ac` |

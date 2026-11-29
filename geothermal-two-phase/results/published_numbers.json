@@ -1,6 +1,6 @@
 {
- "benchmarks": 10,
- "benchmarks_passed": 3,
+ "benchmarks": 14,
+ "benchmarks_passed": 8,
  "two_phase_modelled": false,
  "members": 6,
  "mwe_start_p50": 10.1,

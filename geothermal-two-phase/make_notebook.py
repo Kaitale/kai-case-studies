@@ -49,13 +49,18 @@ def same(what, a, b, tol=1e-9):
     ("code", """rows = []
 for b in B["benchmarks"]:
     assert b["group"] == "two_phase"
+    stopped = b.get("darts_status") not in (None, "ok")   # open-DARTS stopped before the end: counted as failed
     for m in b["metrics"]:
-        assert (abs(m["value"]) <= m["limit"]) == m["pass"], (b["id"], m["label"])
+        assert (abs(m["value"]) <= m["limit"] and not stopped) == m["pass"], (b["id"], m["label"])
         rows.append((b["id"], m["label"], m["value"], m["limit"], m["pass"]))
     assert b["pass"] == (bool(b["metrics"]) and all(m["pass"] for m in b["metrics"])), b["id"]
 passed = [b["id"] for b in B["benchmarks"] if b["pass"]]
 failed = [b["id"] for b in B["benchmarks"] if not b["pass"]]
 print("pass:", passed); print("fail:", failed)
+# a corrected rule (29 Nov 2026) stands right after the rule it corrects, which stays in the file
+for i, b in enumerate(B["benchmarks"]):
+    if b.get("corrects"):
+        assert B["benchmarks"][i - 1]["id"] == b["corrects"] or B["benchmarks"][i - 1].get("corrects") == b["corrects"], b["id"]
 for r in rows: print(f"{r[0]:12s} {r[1][:58]:58s} {r[2]:10.4g} rule {r[3]:g} {'pass' if r[4] else 'FAIL'}")
 same("benchmarks passed", len(passed), PUBLISHED["benchmarks_passed"], 0)
 same("benchmarks in the group", len(B["benchmarks"]), PUBLISHED["benchmarks"], 0)
